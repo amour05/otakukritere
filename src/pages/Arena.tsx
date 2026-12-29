@@ -23,6 +23,7 @@ export const Arena: React.FC = () => {
     submitAnswer,
     surrender,
     gameMode,
+    currentUser,
     allCharacters
   } = useGame();
 
@@ -31,6 +32,7 @@ export const Arena: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const activePlayer = players[activePlayerIndex];
+  const isMyTurn = gameMode !== 'multiplayer' || activePlayer?.id === currentUser?.id;
 
   // Auto focus input when round starts
   useEffect(() => {
@@ -129,7 +131,7 @@ export const Arena: React.FC = () => {
           </div>
 
           {/* Special Tactical Cards Dock */}
-          {settings.allowSpecialCards && activePlayer && (
+          {settings.allowSpecialCards && activePlayer && isMyTurn && (
             <SpecialCardsDock
               cards={activePlayer.cards}
               activeCard={activeCard}
@@ -139,66 +141,74 @@ export const Arena: React.FC = () => {
           )}
 
           {/* Answer Form & Suggestions */}
-          <div className="relative mt-space-md">
-            {/* Real-time suggestions popup */}
-            {suggestions.length > 0 && (
-              <div className="absolute bottom-full mb-2 inset-x-0 bg-surface-container-lowest rounded-2xl shadow-xl border border-surface-container overflow-hidden z-30 animate-fadeIn">
-                <div className="p-1">
-                  {suggestions.map((s, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => handleSelectSuggestion(s)}
-                      className="w-full text-left px-3 py-2 text-xs font-jakarta hover:bg-surface-container-low rounded-xl transition-colors flex items-center justify-between"
-                    >
-                      <span className="font-semibold text-on-surface">{s}</span>
-                      <span className="material-symbols-outlined text-outline text-[16px]">
-                        north_west
-                      </span>
-                    </button>
-                  ))}
+          {isMyTurn ? (
+            <div className="relative mt-space-md">
+              {/* Real-time suggestions popup */}
+              {suggestions.length > 0 && (
+                <div className="absolute bottom-full mb-2 inset-x-0 bg-surface-container-lowest rounded-2xl shadow-xl border border-surface-container overflow-hidden z-30 animate-fadeIn">
+                  <div className="p-1">
+                    {suggestions.map((s, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleSelectSuggestion(s)}
+                        className="w-full text-left px-3 py-2 text-xs font-jakarta hover:bg-surface-container-low rounded-xl transition-colors flex items-center justify-between"
+                      >
+                        <span className="font-semibold text-on-surface">{s}</span>
+                        <span className="material-symbols-outlined text-outline text-[16px]">
+                          north_west
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-              <div className="relative flex items-center">
-                <input
-                  ref={inputRef}
-                  type="text"
-                  placeholder="Ex: Sasuke Uchiha, Eren, Gojo..."
-                  value={inputVal}
-                  onChange={handleInputChange}
-                  disabled={!isTimerActive}
-                  className="w-full h-14 pl-4 pr-12 rounded-2xl bg-surface-container-lowest border border-surface-container text-sm font-jakarta text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
-                />
-                <button
-                  type="submit"
-                  disabled={!isTimerActive || !inputVal.trim()}
-                  className="absolute right-2 w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary text-on-primary flex items-center justify-center disabled:opacity-40 shadow-sm transition-transform active:scale-95"
-                >
-                  <span className="material-symbols-outlined text-[20px]">send</span>
-                </button>
-              </div>
+              <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+                <div className="relative flex items-center">
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    placeholder="Ex: Sasuke Uchiha, Eren, Gojo..."
+                    value={inputVal}
+                    onChange={handleInputChange}
+                    disabled={!isTimerActive}
+                    className="w-full h-14 pl-4 pr-12 rounded-2xl bg-surface-container-lowest border border-surface-container text-sm font-jakarta text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!isTimerActive || !inputVal.trim()}
+                    className="absolute right-2 w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary text-on-primary flex items-center justify-center disabled:opacity-40 shadow-sm transition-transform active:scale-95"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">send</span>
+                  </button>
+                </div>
 
-              {/* Action Buttons: Surrender & Quick Clue */}
-              <div className="flex items-center justify-between px-1 pt-1">
-                <button
-                  type="button"
-                  onClick={surrender}
-                  disabled={!isTimerActive}
-                  className="text-error/80 hover:text-error text-xs font-montserrat font-bold flex items-center gap-1 active:scale-95 transition-transform"
-                >
-                  <span className="material-symbols-outlined text-[16px]">flag</span>
-                  <span>Abandonner (-5 pts)</span>
-                </button>
+                {/* Action Buttons: Surrender & Quick Clue */}
+                <div className="flex items-center justify-between px-1 pt-1">
+                  <button
+                    type="button"
+                    onClick={surrender}
+                    disabled={!isTimerActive}
+                    className="text-error/80 hover:text-error text-xs font-montserrat font-bold flex items-center gap-1 active:scale-95 transition-transform"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">flag</span>
+                    <span>Abandonner (-5 pts)</span>
+                  </button>
 
-                <span className="font-montserrat font-bold text-[10px] text-on-surface-variant uppercase tracking-wider">
-                  {inputVal.trim().length > 0 ? 'Touche Entrée pour valider' : 'Tape le nom du perso'}
-                </span>
-              </div>
-            </form>
-          </div>
+                  <span className="font-montserrat font-bold text-[10px] text-on-surface-variant uppercase tracking-wider">
+                    {inputVal.trim().length > 0 ? 'Touche Entrée pour valider' : 'Tape le nom du perso'}
+                  </span>
+                </div>
+              </form>
+            </div>
+          ) : (
+            <div className="mt-space-md p-4 rounded-2xl bg-surface-container-lowest border border-surface-container text-center">
+              <span className="font-montserrat font-bold text-xs text-primary">
+                ⏳ {activePlayer?.name} est en train de répondre...
+              </span>
+            </div>
+          )}
         </div>
       </main>
 

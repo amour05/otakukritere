@@ -28,6 +28,7 @@ export const ArenaScreen: React.FC = () => {
     submitAnswer,
     surrender,
     gameMode,
+    currentUser,
     allCharacters,
     lastResult,
     isResultModalOpen,
@@ -41,6 +42,7 @@ export const ArenaScreen: React.FC = () => {
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
   const activePlayer = players[activePlayerIndex];
+  const isMyTurn = gameMode !== 'multiplayer' || activePlayer?.id === currentUser?.id;
   const isCritical = timer <= 3;
 
   useEffect(() => {
@@ -140,7 +142,7 @@ export const ArenaScreen: React.FC = () => {
         </View>
 
         {/* Special Cards */}
-        {settings.allowSpecialCards && activePlayer && (
+        {settings.allowSpecialCards && activePlayer && isMyTurn && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardsScroll}>
             {activePlayer.cards.map(card => (
               <TouchableOpacity
@@ -182,27 +184,37 @@ export const ArenaScreen: React.FC = () => {
         )}
 
         {/* Input */}
-        <View style={styles.inputRow}>
-          <TextInput
-            style={styles.input}
-            placeholder="Ex: Sasuke Uchiha, Eren, Gojo..."
-            value={inputVal}
-            onChangeText={handleChange}
-            onSubmitEditing={handleSubmit}
-            editable={isTimerActive}
-          />
-          <TouchableOpacity
-            onPress={handleSubmit}
-            disabled={!isTimerActive || !inputVal.trim()}
-            style={[styles.sendBtn, (!isTimerActive || !inputVal.trim()) && { opacity: 0.4 }]}
-          >
-            <Text style={styles.sendText}>OK</Text>
-          </TouchableOpacity>
-        </View>
+        {isMyTurn ? (
+          <>
+            <View style={styles.inputRow}>
+              <TextInput
+                style={styles.input}
+                placeholder="Ex: Sasuke Uchiha, Eren, Gojo..."
+                value={inputVal}
+                onChangeText={handleChange}
+                onSubmitEditing={handleSubmit}
+                editable={isTimerActive}
+              />
+              <TouchableOpacity
+                onPress={handleSubmit}
+                disabled={!isTimerActive || !inputVal.trim()}
+                style={[styles.sendBtn, (!isTimerActive || !inputVal.trim()) && { opacity: 0.4 }]}
+              >
+                <Text style={styles.sendText}>OK</Text>
+              </TouchableOpacity>
+            </View>
 
-        <TouchableOpacity onPress={surrender} disabled={!isTimerActive} style={styles.surrenderBtn}>
-          <Text style={styles.surrenderText}>🏳️ Abandonner (-5 pts)</Text>
-        </TouchableOpacity>
+            <TouchableOpacity onPress={surrender} disabled={!isTimerActive} style={styles.surrenderBtn}>
+              <Text style={styles.surrenderText}>🏳️ Abandonner (-5 pts)</Text>
+            </TouchableOpacity>
+          </>
+        ) : (
+          <View style={styles.turnPill}>
+            <Text style={[styles.turnText, { textAlign: 'center', paddingVertical: 10 }]}>
+              ⏳ {activePlayer?.name} est en train de répondre...
+            </Text>
+          </View>
+        )}
       </ScrollView>
 
       {/* Result Modal */}

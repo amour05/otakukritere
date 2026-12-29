@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import * as Haptics from 'expo-haptics';
+import { io, Socket } from 'socket.io-client';
 import {
   AuthUser,
   Character,
@@ -15,6 +16,8 @@ import { CHARACTERS } from '../data/characters';
 import { CRITERIA_LIST, pickRandomTriad } from '../data/criteria';
 import { matchesCharacterName } from '../utils/fuzzyMatch';
 import { api, getStoredToken, setStoredToken } from '../services/api';
+
+const API_BASE = (process.env.EXPO_PUBLIC_API_URL || 'http://10.0.2.2:3001').replace(/\/$/, '');
 
 const DEFAULT_CARDS: SpecialCard[] = [
   { id: 'double', name: 'DOUBLE', emoji: '⚡', description: 'Points x2', available: true, consumed: false, badge: 'x2' },
@@ -59,10 +62,34 @@ interface GameContextType {
   useSpecialCard: (cardId: CardType) => void;
   nextRound: () => void;
   restartGame: () => void;
+  updateLobbySettingsRealtime: (difficulty: string, roundCount: number) => void;
   allCharacters: Character[];
 }
 
 const GameContext = createContext<GameContextType | null>(null);
+
+function mapServerPlayers(serverPlayers: any[], currentUserId?: string): Player[] {
+  return (serverPlayers || []).map(sp => {
+    const used: string[] = sp.usedCards || [];
+    return {
+      id: sp.id,
+      name: sp.name,
+      avatar: sp.avatar,
+      score: sp.score || 0,
+      isHost: Boolean(sp.isHost),
+      isReady: Boolean(sp.isReady),
+      cards: DEFAULT_CARDS.map(c => ({
+        ...c,
+        consumed: used.includes(c.id),
+        available: !used.includes(c.id),
+      })),
+      streak: sp.streak || 0,
+      bestStreak: sp.bestStreak || 0,
+      flashCount: sp.flashCount || 0,
+      isPrimaryUser: currentUserId ? sp.id === currentUserId : false,
+    };
+  });
+}
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentPage, setCurrentPage] = useState<AppPage>('home');
@@ -91,6 +118,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isGameOver, setIsGameOver] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const socketRef = useRef<Socket | null>(null);
 
   useEffect(() => {
     const restoreSession = async () => {
@@ -110,7 +138,87 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     };
     restoreSession();
+
+    return () => {
+      socketRef.current?.disconnect();
+    };
   }, []);
+
+  const connectSocketToRoom = (roomCode: string) => {
+    if (socketRef.current) {
+      socketRef.current.disconnect();
+    }
+    const socket = io(API_BASE, { transports: ['websocket', 'polling'] });
+    socketRef.current = socket;
+
+    const applyRoomState = (state: any) => {
+      if (!state) return;
+      setSettings(prev => ({
+        ...prev,
+        roomCode: state.code,
+        difficulty: state.difficulty || prev.difficulty,
+        roundCount: state.roundCount || prev.roundCount,
+      }));
+      setPlayers(mapServerPlayers(state.players, currentUser?.id));
+      setActivePlayerIndex(state.activePlayerIndex ?? 0);
+      setCurrentRound(state.currentRound ?? 1);
+      if (Array.isArray(state.criteria) && state.criteria.length > 0) {
+        setCriteria(state.criteria);
+      }
+      setTimer(state.timer ?? 10);
+      setIsTimerActive(Boolean(state.isTimerActive));
+      setActiveCard(state.activeCard || null);
+    };
+
+    socket.on('connect', () => {
+      socket.emit('join_room', { code: roomCode });
+    });
+
+    socket.on('room_state', state => {
+      applyRoomState(state);
+    });
+
+    socket.on('match_started', state => {
+      applyRoomState(state);
+      setIsGameOver(false);
+      setIsResultModalOpen(false);
+      setCurrentPage('arena');
+    });
+
+    socket.on('round_started', state => {
+      applyRoomState(state);
+      setIsResultModalOpen(false);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    });
+
+    socket.on('timer_tick', ({ timer: srvTimer }: { timer: number }) => {
+      setTimer(srvTimer);
+      if (srvTimer <= 3) {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+      }
+    });
+
+    socket.on('round_result', ({ roomState, result }: { roomState: any; result: any }) => {
+      applyRoomState(roomState);
+      setLastResult(result);
+      setIsResultModalOpen(true);
+      Haptics.notificationAsync(
+        result.isValid
+          ? Haptics.NotificationFeedbackType.Success
+          : Haptics.NotificationFeedbackType.Error
+      ).catch(() => {});
+    });
+
+    socket.on('game_over', async state => {
+      applyRoomState(state);
+      setIsResultModalOpen(false);
+      setIsGameOver(true);
+      try {
+        const { user } = await api.me();
+        setCurrentUser(user);
+      } catch {}
+    });
+  };
 
   const login = async (identifier: string, password: string) => {
     setAuthLoading(true);
@@ -140,6 +248,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       await api.logout();
     } catch {}
+    socketRef.current?.disconnect();
     await setStoredToken(null);
     setCurrentUser(null);
     setIsTimerActive(false);
@@ -150,6 +259,16 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const updateSettings = (newSettings: Partial<GameSettings>) => {
     setSettings(prev => ({ ...prev, ...newSettings }));
+  };
+
+  const updateLobbySettingsRealtime = (difficulty: string, roundCount: number) => {
+    if (settings.roomCode && socketRef.current) {
+      socketRef.current.emit('update_room_settings', {
+        code: settings.roomCode,
+        difficulty,
+        roundCount,
+      });
+    }
   };
 
   const prepareRound = (roundNum: number) => {
@@ -165,6 +284,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const startSoloArcade = () => {
     if (!currentUser) return;
+    socketRef.current?.disconnect();
     setGameMode('arcade');
     const p: Player = {
       id: currentUser.id,
@@ -186,6 +306,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const startPassAndPlay = (names: string[]) => {
+    socketRef.current?.disconnect();
     setGameMode('pass_and_play');
     const newPlayers: Player[] = names.map((name, i) => {
       const isMe = i === 0 && currentUser && name.trim().toLowerCase() === currentUser.username.toLowerCase();
@@ -221,26 +342,15 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       difficulty: lobby.difficulty || 'chunin',
       roundCount: lobby.round_count || 10,
     }));
-    const lobbyPlayers: Player[] = (lobby.players_json || []).map((lp: any) => ({
-      id: lp.id,
-      name: lp.name,
-      avatar: lp.avatar,
-      score: 0,
-      isHost: lp.isHost,
-      isReady: lp.isReady,
-      cards: JSON.parse(JSON.stringify(DEFAULT_CARDS)),
-      streak: 0,
-      bestStreak: 0,
-      flashCount: 0,
-      isPrimaryUser: currentUser ? lp.id === currentUser.id : false,
-    }));
-    setPlayers(lobbyPlayers);
+    setPlayers(mapServerPlayers(lobby.players_json, currentUser?.id));
+    connectSocketToRoom(lobby.code);
     setCurrentPage('lobby');
   };
 
   const launchMatch = () => {
-    if (settings.roomCode && gameMode === 'multiplayer') {
-      api.updateLobby(settings.roomCode, { status: 'playing' }).catch(() => {});
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('start_match', { code: settings.roomCode });
+      return;
     }
     setActivePlayerIndex(0);
     setIsGameOver(false);
@@ -248,7 +358,9 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCurrentPage('arena');
   };
 
+  // Local timer only for arcade & pass_and_play (multiplayer timer is driven by server)
   useEffect(() => {
+    if (gameMode === 'multiplayer') return;
     if (!isTimerActive) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
@@ -271,7 +383,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isTimerActive]);
+  }, [isTimerActive, gameMode]);
 
   const handleTimeout = () => {
     setIsTimerActive(false);
@@ -311,6 +423,14 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const surrender = () => {
     if (!isTimerActive) return;
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('surrender_turn', {
+        code: settings.roomCode,
+        userId: currentUser?.id,
+      });
+      return;
+    }
+
     setIsTimerActive(false);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
 
@@ -348,6 +468,15 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const submitAnswer = (userInput: string) => {
     if (!isTimerActive) return;
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('submit_answer', {
+        code: settings.roomCode,
+        answer: userInput,
+        userId: currentUser?.id,
+      });
+      return;
+    }
+
     const timeSpent = Math.max(1, settings.timerDuration - timer);
     setIsTimerActive(false);
 
@@ -415,6 +544,15 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const useSpecialCard = (cardId: CardType) => {
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('use_card', {
+        code: settings.roomCode,
+        cardId,
+        userId: currentUser?.id,
+      });
+      return;
+    }
+
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
     setActiveCard(cardId);
 
@@ -459,6 +597,11 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const nextRound = () => {
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('next_round', { code: settings.roomCode });
+      return;
+    }
+
     setIsResultModalOpen(false);
 
     const activePlayer = players[activePlayerIndex];
@@ -480,6 +623,10 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const restartGame = () => {
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('start_match', { code: settings.roomCode });
+      return;
+    }
     setIsGameOver(false);
     setIsResultModalOpen(false);
     if (gameMode === 'arcade') {
@@ -534,6 +681,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         useSpecialCard,
         nextRound,
         restartGame,
+        updateLobbySettingsRealtime,
         allCharacters: CHARACTERS,
       }}
     >

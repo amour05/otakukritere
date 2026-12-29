@@ -8,8 +8,10 @@ export const ResultModal: React.FC = () => {
 
   const { isValid, pointsAwarded, submittedAnswer, matchedCharacter, criteria, isTimeout, isSurrender, isFlash, reason, player } = lastResult;
 
-  // Find all characters from our database that would have satisfied the 3 criteria!
-  const validAlternates = allCharacters.filter(char => criteria.every(crit => crit.validator(char)));
+  // Find all characters from our database that would have satisfied the 3 criteria (when local validators exist)
+  const validAlternates = allCharacters.filter(char =>
+    criteria.every(crit => (typeof crit.validator === 'function' ? crit.validator(char) : false))
+  );
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-md p-4 animate-fadeIn">
@@ -130,7 +132,11 @@ export const ResultModal: React.FC = () => {
             Vérification des critères
           </p>
           {criteria.map((crit, i) => {
-            const satisfies = matchedCharacter ? crit.validator(matchedCharacter) : isValid;
+            const satisfies = matchedCharacter
+              ? typeof crit.validator === 'function'
+                ? crit.validator(matchedCharacter)
+                : isValid
+              : isValid;
             return (
               <div
                 key={crit.id}

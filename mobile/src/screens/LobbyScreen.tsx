@@ -7,41 +7,10 @@ import { DifficultyLevel, Player } from '../types/game';
 import { api } from '../services/api';
 
 export const LobbyScreen: React.FC = () => {
-  const { settings, updateSettings, players, setPlayers, currentUser, launchMatch } = useGame();
+  const { settings, updateSettings, players, currentUser, launchMatch, updateLobbySettingsRealtime } = useGame();
   const [copiedMsg, setCopiedMsg] = useState(false);
 
-  useEffect(() => {
-    if (!settings.roomCode) return;
-    const interval = setInterval(async () => {
-      try {
-        const res = await api.getLobby(settings.roomCode!);
-        const lobby = res.lobby;
-        if (lobby && Array.isArray(lobby.players_json)) {
-          setPlayers(prev =>
-            lobby.players_json.map((lp: any) => {
-              const existing = prev.find(p => p.id === lp.id);
-              return (
-                existing || {
-                  id: lp.id,
-                  name: lp.name,
-                  avatar: lp.avatar,
-                  score: 0,
-                  isHost: lp.isHost,
-                  isReady: lp.isReady,
-                  cards: prev[0]?.cards ? JSON.parse(JSON.stringify(prev[0].cards)) : [],
-                  streak: 0,
-                  bestStreak: 0,
-                  flashCount: 0,
-                  isPrimaryUser: currentUser ? lp.id === currentUser.id : false,
-                }
-              );
-            }) as Player[]
-          );
-        }
-      } catch {}
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [settings.roomCode, currentUser, setPlayers]);
+  const isHost = players.find(p => p.id === currentUser?.id)?.isHost ?? false;
 
   const difficulties: { id: DifficultyLevel; label: string }[] = [
     { id: 'genin', label: 'Genin' },
@@ -96,7 +65,7 @@ export const LobbyScreen: React.FC = () => {
               key={d.id}
               onPress={() => {
                 updateSettings({ difficulty: d.id });
-                if (settings.roomCode) api.updateLobby(settings.roomCode, { difficulty: d.id }).catch(() => {});
+                updateLobbySettingsRealtime(d.id, settings.roundCount);
               }}
               style={[styles.pill, settings.difficulty === d.id && styles.pillActive]}
             >
@@ -114,7 +83,7 @@ export const LobbyScreen: React.FC = () => {
               key={cnt}
               onPress={() => {
                 updateSettings({ roundCount: cnt });
-                if (settings.roomCode) api.updateLobby(settings.roomCode, { roundCount: cnt }).catch(() => {});
+                updateLobbySettingsRealtime(settings.difficulty, cnt);
               }}
               style={[styles.pill, settings.roundCount === cnt && styles.pillActive]}
             >
@@ -125,9 +94,15 @@ export const LobbyScreen: React.FC = () => {
           ))}
         </View>
 
-        <TouchableOpacity onPress={launchMatch} style={styles.launchBtn}>
-          <Text style={styles.launchText}>▶ LANCER LA PARTIE ({players.length})</Text>
-        </TouchableOpacity>
+        {isHost ? (
+          <TouchableOpacity onPress={launchMatch} style={styles.launchBtn}>
+            <Text style={styles.launchText}>▶ LANCER LA PARTIE ({players.length})</Text>
+          </TouchableOpacity>
+        ) : (
+          <View style={[styles.launchBtn, { opacity: 0.7 }]}>
+            <Text style={styles.launchText}>⏳ EN ATTENTE DE L'HÔTE...</Text>
+          </View>
+        )}
       </ScrollView>
     </View>
   );

@@ -15,7 +15,10 @@ import { CRITERIA_LIST, pickRandomTriad } from '../data/criteria';
 import { matchesCharacterName } from '../utils/fuzzyMatch';
 import { soundManager } from '../utils/audio';
 import { fireCorrectBurst, fireVictoryConfetti } from '../utils/confetti';
+import { io, Socket } from 'socket.io-client';
 import { api, getStoredToken, setStoredToken } from '../services/api';
+
+const SOCKET_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '') || undefined;
 
 if (typeof window !== 'undefined') {
   (window as unknown as { __CHARACTERS_CACHE__?: Character[] }).__CHARACTERS_CACHE__ = CHARACTERS;
@@ -101,6 +104,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isGameOver, setIsGameOver] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const socketRef = useRef<Socket | null>(null);
   const roundStartTimeRef = useRef<number>(Date.now());
 
   // Restore session on app load
@@ -122,7 +126,93 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     };
     restoreSession();
+    return () => {
+      socketRef.current?.disconnect();
+    };
   }, []);
+
+  const connectSocketToRoom = (roomCode: string) => {
+    socketRef.current?.disconnect();
+    const socket = io(SOCKET_URL as string, { transports: ['websocket', 'polling'] });
+    socketRef.current = socket;
+
+    const applyRoomState = (state: any) => {
+      if (!state) return;
+      setSettings(prev => ({
+        ...prev,
+        roomCode: state.code,
+        difficulty: state.difficulty || prev.difficulty,
+        roundCount: state.roundCount || prev.roundCount,
+      }));
+      setPlayers(
+        (state.players || []).map((sp: any) => ({
+          id: sp.id,
+          name: sp.name,
+          avatar: sp.avatar,
+          score: sp.score || 0,
+          isHost: Boolean(sp.isHost),
+          isReady: Boolean(sp.isReady),
+          cards: DEFAULT_CARDS.map(c => ({
+            ...c,
+            consumed: (sp.usedCards || []).includes(c.id),
+            available: !(sp.usedCards || []).includes(c.id),
+          })),
+          streak: sp.streak || 0,
+          bestStreak: sp.bestStreak || 0,
+          flashCount: sp.flashCount || 0,
+          isPrimaryUser: currentUser ? sp.id === currentUser.id : false,
+        }))
+      );
+      setActivePlayerIndex(state.activePlayerIndex ?? 0);
+      setCurrentRound(state.currentRound ?? 1);
+      if (Array.isArray(state.criteria) && state.criteria.length > 0) {
+        setCriteria(state.criteria);
+      }
+      setTimer(state.timer ?? 10);
+      setIsTimerActive(Boolean(state.isTimerActive));
+      setActiveCard(state.activeCard || null);
+    };
+
+    socket.on('connect', () => {
+      socket.emit('join_room', { code: roomCode });
+    });
+    socket.on('room_state', applyRoomState);
+    socket.on('match_started', state => {
+      applyRoomState(state);
+      setIsGameOver(false);
+      setIsResultModalOpen(false);
+      setCurrentPage('arena');
+    });
+    socket.on('round_started', state => {
+      applyRoomState(state);
+      setIsResultModalOpen(false);
+      soundManager.playGong();
+    });
+    socket.on('timer_tick', ({ timer: srvTimer }: { timer: number }) => {
+      setTimer(srvTimer);
+      soundManager.playTick();
+      if (srvTimer <= 3) soundManager.playHeartbeat();
+    });
+    socket.on('round_result', ({ roomState, result }: { roomState: any; result: any }) => {
+      applyRoomState(roomState);
+      setLastResult(result);
+      setIsResultModalOpen(true);
+      if (result.isValid) {
+        soundManager.playSuccess();
+        fireCorrectBurst();
+      } else {
+        soundManager.playBuzzer();
+      }
+    });
+    socket.on('game_over', async state => {
+      applyRoomState(state);
+      setIsResultModalOpen(false);
+      setIsGameOver(true);
+      fireVictoryConfetti();
+      soundManager.playSuccess();
+      await refreshUser();
+    });
+  };
 
   const login = async (identifier: string, password: string) => {
     setAuthLoading(true);
@@ -268,12 +358,14 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isPrimaryUser: currentUser ? lp.id === currentUser.id : false,
     }));
     setPlayers(lobbyPlayers);
+    connectSocketToRoom(lobby.code);
     setCurrentPage('lobby');
   };
 
   const launchMatch = () => {
-    if (settings.roomCode && gameMode === 'multiplayer') {
-      api.updateLobby(settings.roomCode, { status: 'playing' }).catch(() => {});
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('start_match', { code: settings.roomCode });
+      return;
     }
     setActivePlayerIndex(0);
     setIsGameOver(false);
@@ -283,6 +375,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Timer interval
   useEffect(() => {
+    if (gameMode === 'multiplayer') return;
     if (!isTimerActive) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
@@ -306,7 +399,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isTimerActive]);
+  }, [isTimerActive, gameMode]);
 
   const handleTimeout = () => {
     setIsTimerActive(false);
@@ -347,6 +440,10 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const surrender = () => {
     if (!isTimerActive) return;
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('surrender_turn', { code: settings.roomCode, userId: currentUser?.id });
+      return;
+    }
     setIsTimerActive(false);
     soundManager.playBuzzer();
 
@@ -385,6 +482,14 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const submitAnswer = (userInput: string) => {
     if (!isTimerActive) return;
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('submit_answer', {
+        code: settings.roomCode,
+        answer: userInput,
+        userId: currentUser?.id,
+      });
+      return;
+    }
     const timeSpent = Math.max(1, settings.timerDuration - timer);
     setIsTimerActive(false);
 
@@ -455,6 +560,14 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const useSpecialCard = (cardId: CardType) => {
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('use_card', {
+        code: settings.roomCode,
+        cardId,
+        userId: currentUser?.id,
+      });
+      return;
+    }
     soundManager.playCardSwoosh();
     setActiveCard(cardId);
 
@@ -500,6 +613,10 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const nextRound = () => {
+    if (gameMode === 'multiplayer' && settings.roomCode && socketRef.current) {
+      socketRef.current.emit('next_round', { code: settings.roomCode });
+      return;
+    }
     setIsResultModalOpen(false);
 
     const activePlayer = players[activePlayerIndex];
