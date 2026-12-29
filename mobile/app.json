@@ -15,6 +15,14 @@
       "adaptiveIcon": {
         "backgroundColor": "#4648d4"
       }
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "64f7a6f5-fcfb-417e-80b4-a04b02fdb94a"
+      }
+    },
+    "plugins": [
+      "expo-asset"
+    ]
   }
 }
