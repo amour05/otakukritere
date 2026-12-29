@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><title>Mon Perso</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#fffbff", "on-primary": "#ffffff", "on-error": "#ffffff", "tertiary-fixed-dim": "#4edea3", "secondary-container": "#9c48ea", "outline-variant": "#c7c4d7", "on-tertiary-fixed": "#002113", "on-secondary": "#ffffff", "on-primary-fixed": "#07006c", "surface-tint": "#494bd6", "tertiary-container": "#00885d", "secondary": "#8127cf", "on-secondary-fixed": "#2c0051", "surface-container": "#ebedff", "surface-container-low": "#f3f3ff", "tertiary-fixed": "#6ffbbe", "primary-container": "#6063ee", "primary-fixed-dim": "#c0c1ff", "background": "#faf8ff", "on-tertiary-fixed-variant": "#005236", "inverse-on-surface": "#eff0ff", "on-tertiary": "#ffffff", "surface-container-lowest": "#ffffff", "primary": "#4648d4", "surface-variant": "#dee1f9", "surface-container-highest": "#dee1f9", "on-surface-variant": "#464554", "inverse-surface": "#2b3041", "surface-dim": "#d5d9f0", "on-surface": "#161b2b", "on-primary-fixed-variant": "#2f2ebe", "surface-container-high": "#e3e7fe", "surface": "#faf8ff", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "error": "#ba1a1a", "secondary-fixed-dim": "#ddb7ff", "secondary-fixed": "#f0dbff", "on-background": "#161b2b", "primary-fixed": "#e1e0ff", "on-secondary-fixed-variant": "#6900b3", "inverse-primary": "#c0c1ff", "error-container": "#ffdad6", "outline": "#767586", "on-tertiary-container": "#000703", "tertiary": "#006c49", "on-primary-container": "#fffbff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem", "margin": "1.25rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2.25rem", "gutter": "1rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "label-tag": ["Montserrat"], "display-hero-mobile": ["Montserrat"], "headline-md": ["Montserrat"], "headline-lg": ["Montserrat"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "display-hero": ["Montserrat"], "headline-sm": ["Montserrat"], "score-display": ["Montserrat"], "label-md": ["Plus Jakarta Sans"], "score-display-mobile": ["Montserrat"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "label-tag": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "display-hero": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "score-display": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "score-display-mobile": ["28px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "800" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(22,27,43,0.03)] pt-safe"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Logo Mon Perso MP" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xt-aKj3rfE4nQ0kPX3dT8vcRQ5a3rSyT9PNuTxf0WsSLo5c85cuoSbrXhyub8EHPjGiFUhxraI47E7jgxSRwakzprjtthKpRlg0npZLSQxUE6GeXvHd-LznfhirOcKsUef4xHgQMHSaKlpp8ZSG4AuVNpKV_ySUvl7bwsr5m2TV5ZcHKtu2_AnLI7Rhn0cJehTp130brsEsD9vIV33ZN8_9nZdM0AHMuLV_cLwlCSgZOiZUXajW8Pr3Hw"/><div class="flex flex-col"><span class="font-label-tag text-label-tag text-on-surface-variant tracking-wider uppercase">MON PERSO</span><span class="font-headline-sm text-headline-sm text-on-surface leading-none">Classement</span></div></div><div class="flex items-center gap-space-sm"><a class="w-11 h-11 flex items-center justify-center rounded-full transition-transform active:scale-95" data-path="profil" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(70,72,212,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs9bCZAmINa9xpkR40O7BzTO4f-xb6KlkHC4pNt-RxyV5i71_yFSkNHeniTX1f-hBP1H0rbk7jTkiy3uNjOJSpwbamuGsp1ZPMjxmQd_xgB4ooyPTl-x3sSpOwZ_M6lqJ4EXpxzeUK1nrZ1UOe58lJQ2aP-Lhs_zZ4JvM6JZwTfq9VYBM2Ucka2Ljd5GkxjQkZDSPqMeAIBk739azf49dCI2ZGMi9hLUesFbej2aKUfgbEIm8OeVNFpQ"/></a></div></div></header><main class="flex flex-col flex-1 relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full max-w-lg mx-auto px-margin-mobile pb-28">
+<!-- En-tête de Saison & Titre de Section -->
+<section class="flex flex-col gap-space-xs mt-space-sm mb-space-md">
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-tag text-label-tag uppercase tracking-wider">Saison 4 • Shōnen League</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-body-sm text-body-sm font-medium">Fin dans 4j 18h</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Classement</h1>
+<span class="font-label-md text-label-md text-primary font-semibold">124 580 duellistes</span>
+</div>
+</section>
+<!-- Filtres / Pill Selector -->
+<div class="w-full overflow-x-auto no-scrollbar mb-space-lg">
+<div class="flex items-center gap-2 p-1 bg-surface-container-low rounded-full w-max min-w-full">
+<button class="filter-pill active px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200 flex items-center gap-1.5" data-filter="global">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span>Global</span>
+</button>
+<button class="filter-pill px-4 py-2 rounded-full text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" data-filter="amis">
+<span class="material-symbols-outlined text-[16px]">group</span>
+<span>Amis</span>
+</button>
+<button class="filter-pill px-4 py-2 rounded-full text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" data-filter="hebdo">
+<span class="material-symbols-outlined text-[16px]">calendar_view_week</span>
+<span>Hebdomadaire</span>
+</button>
+<button class="filter-pill px-4 py-2 rounded-full text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" data-filter="mensuel">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span>Mensuel</span>
+</button>
+</div>
+</div>
+<!-- Podium Top 3 -->
+<section class="relative bg-surface-container-lowest rounded-xl p-space-lg shadow-sm mb-space-lg">
+<div class="text-center mb-4">
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-on-surface-variant">Ligue Maître • Top 3</span>
+</div>
+<div class="grid grid-cols-3 gap-2 items-end pt-2">
+<!-- 2e Place : Aoi_San -->
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-2">
+<div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-slate-400 to-slate-200 shadow-md">
+<img class="w-full h-full rounded-full object-cover" data-alt="Portrait anime avatar of a young female strategist with sleek blue-silver hair wearing a minimalist tech collar on a clean neutral background with subtle lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClSSXE90amVVwQrwRm6gZ6aie--8WZgCN09mfhwkb_2emB1ElhZr8GidM72nIhQS_O7Wf96quqRk7v-BH2qJNxtKo8HhuHNUyfFThA-_CJ-5DVGSHVEZpYipHWr78E-n4NtgcOuAQo9YD5KwKwbHRqZVVCDEdziq5xCm9B3asZWEzHwJF7Gu2VteOp2wn-ruXfXGgBj-cJpDYlGCjOxO83_TSCtLEMFVlT_bxk-9MEoVqtSh_SfS7xTA"/>
+</div>
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-surface-container-highest text-on-surface px-2 py-0.5 rounded-full shadow-sm flex items-center gap-0.5">
+<span class="font-label-tag text-label-tag text-[9px]">#2</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate w-full max-w-[90px] mt-1">Aoi_San</span>
+<span class="font-body-sm text-body-sm text-primary font-semibold">3 150 <span class="text-[10px] text-on-surface-variant font-normal">pts</span></span>
+<div class="mt-2 w-full h-16 bg-surface-container-low rounded-t-xl flex flex-col items-center justify-center pt-2">
+<span class="material-symbols-outlined text-[20px] text-outline" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant">ARGENT</span>
+</div>
+</div>
+<!-- 1re Place : Kenjiro (Leader) -->
+<div class="flex flex-col items-center text-center -mt-4">
+<div class="relative mb-2">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 text-amber-500 animate-bounce">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-amber-400 to-amber-200 shadow-lg">
+<img class="w-full h-full rounded-full object-cover" data-alt="Heroic male anime avatar with spiky black hair, radiant intense eyes, wearing a modern stylish dark jacket with glowing violet highlights, editorial digital anime art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHJB5V-6lDUi4OW95g-QaYTiXafGP1H7Jmk3t1DNdBsObv6Yl92sF65AUlf-N79KbKdoV3GRpcrBNyoGneDYnpba9obkJqaHZEvQE6XUvL_J_zHiRjlndS4FtEmZ5yPxDbCZMExliWvWLCMRKoE9VY3obedFASzrjvLn0_lJn1SfUXOnQZfXCYXjilsv8-z_MLb3T8ErLT9uaXFqJti0fBTkCf4_7BH1b99S6td4zxnhdXEvGaGddPkw"/>
+</div>
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-amber-400 text-on-tertiary-container font-bold px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-0.5">
+<span class="font-label-tag text-label-tag text-[10px]">#1</span>
+</div>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface truncate w-full max-w-[110px] mt-1">Kenjiro</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">3 420 <span class="text-[11px] text-on-surface-variant font-normal">pts</span></span>
+<div class="mt-2 w-full h-24 bg-gradient-to-b from-primary-fixed to-surface-container rounded-t-xl flex flex-col items-center justify-center pt-2 shadow-sm">
+<span class="material-symbols-outlined text-[26px] text-primary" style="font-variation-settings: 'FILL' 1;">crown</span>
+<span class="font-label-tag text-label-tag text-on-primary-fixed tracking-wider font-bold">CHAMPION</span>
+</div>
+</div>
+<!-- 3e Place : RyuX -->
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-2">
+<div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-amber-700 to-amber-500 shadow-md">
+<img class="w-full h-full rounded-full object-cover" data-alt="Anime boy avatar with messy crimson hair and gaming headset, confident smile, clean aesthetic pastel backdrop, cinematic soft light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB446akrlSWcGfhUbIx-njltGgF76A-u-7tINHY86qMMjUyyZlo8acG3XsaGO5yZEhHKJitMibpk1BqclncVOclGqhxLEl0iHvQkEFKsLDqxPIyifaBpUDho-WPGO8TekaOQNNzNFVj7yALf5GYxOKTYSNC7T8GaKULHxKJAQy4vnFcmd2ttzq9CCiIFh2qPCO3Ugd5cKJeEKdU0ewGZjgN4z7pwwb5foaXCBUXA7MTfn2DOqYNhryOyg"/>
+</div>
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-surface-container-highest text-on-surface px-2 py-0.5 rounded-full shadow-sm flex items-center gap-0.5">
+<span class="font-label-tag text-label-tag text-[9px]">#3</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate w-full max-w-[90px] mt-1">RyuX</span>
+<span class="font-body-sm text-body-sm text-primary font-semibold">2 980 <span class="text-[10px] text-on-surface-variant font-normal">pts</span></span>
+<div class="mt-2 w-full h-12 bg-surface-container-low rounded-t-xl flex flex-col items-center justify-center pt-2">
+<span class="material-symbols-outlined text-[18px] text-amber-800" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant">BRONZE</span>
+</div>
+</div>
+</div>
+</section>
+<!-- En-tête Liste & Filtre Rapide -->
+<div class="flex items-center justify-between px-1 mb-space-sm">
+<span class="font-label-tag text-label-tag uppercase tracking-wider text-on-surface-variant">Rangs 4 à 10</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">trending_up</span>
+      Calculé en direct
+    </span>
+</div>
+<!-- Liste des Rangs 4 à 10 -->
+<div class="flex flex-col gap-2 mb-6">
+<!-- Rang 4 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant w-6 text-center font-bold">#4</span>
+<div class="relative flex-shrink-0">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Anime female character with braided purple hair, focused gaze, delicate digital portrait lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfkqcs5s8zQgEi89U5GvUT_-kc13Nb4PNKG054Wz6DED-zcuGjAFrC01H5S_ekW-wyBCgODbsFb9O4TvyUwxs_9XqIz5NSuteq55rHDy20M2jF4tz3ldRxyzbEs4emFWmEB4VfP5lf_hU6c-SYI1poYSbvTAeMo6bMs1Zzz56eHQqPpLfBDPHbzHdtmfTB3WMzjvI7f_PGdDk3-CDELGq7fiupEwQo7XlEDpzeN7MCH-mGDQkKjTD_7w"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-highest text-on-surface text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow-xs">Lv.48</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">YukiVibes</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Diamant I • Otaku Elite</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">2 940 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+120
+        </span>
+</div>
+</div>
+<!-- Rang 5 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant w-6 text-center font-bold">#5</span>
+<div class="relative flex-shrink-0">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Anime male protagonist with white undercut hair and gold rimless glasses, sophisticated smart anime portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv_gdkP6p46_8RHvsflkCVJa4WgjfQn0sWLqXUFCRVfZ0fPKo7DyI-fiPFW_jqQ_PXXYsDd1E5Wrax8vNjxxGWmpYIGDfVerZAtKZvZ13jDxmUCQ3QtANpDbpIi9yDoQw9ydr0NbWdrHUDa_sUaIGeCRh5gqbPLLUn6dToC2jYF6SSSFW9JRRdc-1YQCa7qRFdC5hqMTLyDEbAOnVE5zYcHpx5MNau4J_Lnyfa1jTErhu_AEHj_pv8MA"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-highest text-on-surface text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow-xs">Lv.52</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Daiki_Sama</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Diamant I • Shōnen Master</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">2 915 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+95
+        </span>
+</div>
+</div>
+<!-- Rang 6 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant w-6 text-center font-bold">#6</span>
+<div class="relative flex-shrink-0">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Cool anime girl avatar with pink cyber aesthetic, holographic visors and gentle smirk, pastel modern anime art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyzJSjW4aeo44XupW6wKPiuPqitjYvH0ImVJa3y3jw-RwNVz5-k_EiPIBEBH7x9W-FpBdtSJYPByeTiVR2t7tNtdEyU_Y3Mk65k16RbA1rKWpUnuvDN3T5rphvYmArMPO0G48NmwdxRQhe0czRdzL-sX3V1hRjO4_Y6LKsEnGeL2wgg5B3QpqJbDAvbXULGs1y2lkq9JJw39PPIIkXhEdo_ex5uBuYEq8tV3xaYlwRWEfeM1LZ9dTosQ"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-highest text-on-surface text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow-xs">Lv.44</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Sakura_Nova</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Diamant II • Seinen Guild</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">2 890 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">remove</span>0
+        </span>
+</div>
+</div>
+<!-- Rang 7 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant w-6 text-center font-bold">#7</span>
+<div class="relative flex-shrink-0">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Fierce anime warrior with spiky orange hair and determined expression, sleek stylized lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCesOfrzlXc1JRQaj54O9c4LmQBQfi-of-ZDdGmMFKLhQpo2NLfupA2g3fKkhIpgTpmxwnYueI_r9PEaoheBXeOEzvJqAvw0dQVMcmGT1DW7NGPFdiCtkxkRK4f1gx4o2SvVuVrm9_flZF5FHZoF_lZzX1-hQoXnq3viVRBLGEg5QJoq9Mc-wtdgHTy64qWbMmmmTBmQNtgW-DqTV2sA7NIqXH73HdmJg5C22CCapqZgfqO504DzCJSmA"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-highest text-on-surface text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow-xs">Lv.41</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Kuroko99</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Diamant II • Phantom Strikers</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">2 875 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+45
+        </span>
+</div>
+</div>
+<!-- Rang 8 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant w-6 text-center font-bold">#8</span>
+<div class="relative flex-shrink-0">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Stylized anime girl with twin buns and teal streaks, warm smiling expression, bright studio light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGY8TjE2-egAdgI6VVooO1MfGJA4YKnDxm5bmvcEztykS1yQ58BQOwkKk-nsJmsGy2rEDWG3oBHQ9_5SvntqjcwGpie8lKTEf1Re7y4BnrwbkHGMJjomYi-5E_VkZhDOdRKUNnTiPjCLzxZqGN8ophqb9DFQto0ZX3qwKS4qVVw7fnuyN1ufWTyYZTobAw1VrWa5wOq4LMBMzcafJ785YFac_SSE7cujo0sxgSwsKEwbOUdSoT41Eqiw"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-highest text-on-surface text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow-xs">Lv.39</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">MikaChii</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Diamant III • Cozy Trivia</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">2 860 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+<span class="font-body-sm text-body-sm text-error flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>-15
+        </span>
+</div>
+</div>
+<!-- Rang 9 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant w-6 text-center font-bold">#9</span>
+<div class="relative flex-shrink-0">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Mysterious anime character with hooded cape and glowing azure eyes, subtle dark fantasy aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqSDra4yQ1ZQwRVQ4bpatjwui4-T4GQgsEI8GP5l1kVTPqCUwSNQJWDxqxvEaEH2YH-QTCEv7_RXcCQjHmfADnaYrakM7JxiJZ7eOkjkc3ysO6G2ac5BL_KzjuWZdPUvrucro1xeYQ--YrbKFM2TSP1GVaysW3q1QxxSTBAaq_7DKFv0OybAh6sDldzUBrU2byS-ct5PN-Wkyt-KcpMOg63oZe-zQFcaQyDJkKPuz3J8cexlugLdcovQ"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-highest text-on-surface text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow-xs">Lv.46</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">ShinobiSensei</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Diamant III • Mecha Core</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">2 855 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+60
+        </span>
+</div>
+</div>
+<!-- Rang 10 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant w-6 text-center font-bold">#10</span>
+<div class="relative flex-shrink-0">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Energetic blonde anime boy giving a peace sign, wearing modern streetwear, soft dynamic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB447OKL3dMy2f3AiAW_Tnl5N1-oBVPFVjpES3ktpfA2wkW1i3a_0dn4pMxmlSl19M-asLIKj5zCCDKFcUtdqeGR31nWWixkcoWd3Nxnh3oXdGyqMBjV4Z38zSVYZV1CH6t4_50xywGVj-FdqJe7YKfJ9JbQFqh6NTtdTvkMHHDLWY6p5-aCvxth6s2X5lEbD1YnH5xPs7hgGwgusCY5Fl2XwcxRw3GLFFLvS-r9MahznsP1om8u2e9A"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-highest text-on-surface text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow-xs">Lv.43</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Tatsumi_X</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Diamant III • Shōnen League</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">2 848 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+80
+        </span>
+</div>
+</div>
+</div>
+<!-- Carte Flottante Fixée "Ma Position" (Joueur Amour) -->
+<div class="sticky bottom-2 z-40 w-full">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl p-3.5 shadow-[0_8px_30px_rgba(70,72,212,0.18)] flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<!-- Rang badge -->
+<div class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed w-11 h-11 rounded-xl flex-shrink-0">
+<span class="font-label-tag text-label-tag text-[10px] leading-none text-primary font-extrabold">RANG</span>
+<span class="font-headline-sm text-headline-sm leading-none font-extrabold">#42</span>
+</div>
+<!-- Avatar & Pseudo -->
+<div class="relative flex-shrink-0">
+<img alt="Amour" class="w-11 h-11 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs9bCZAmINa9xpkR40O7BzTO4f-xb6KlkHC4pNt-RxyV5i71_yFSkNHeniTX1f-hBP1H0rbk7jTkiy3uNjOJSpwbamuGsp1ZPMjxmQd_xgB4ooyPTl-x3sSpOwZ_M6lqJ4EXpxzeUK1nrZ1UOe58lJQ2aP-Lhs_zZ4JvM6JZwTfq9VYBM2Ucka2Ljd5GkxjQkZDSPqMeAIBk739azf49dCI2ZGMi9hLUesFbej2aKUfgbEIm8OeVNFpQ"/>
+<span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary"></span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Amour</span>
+<span class="px-1.5 py-0.2 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold">Moi</span>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-tag text-label-tag text-primary font-bold">Top 3% mondial</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="font-body-sm text-body-sm text-tertiary font-semibold flex items-center">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span>+3 places
+            </span>
+</div>
+</div>
+</div>
+<!-- Score -->
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-md text-headline-md text-primary font-extrabold tracking-tight">2 840</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant -mt-1">POINTS</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interaction : Changement tactile d'onglet avec feedback visuel fluide
+  document.querySelectorAll('.filter-pill').forEach(button => {
+    button.addEventListener('click', function() {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.remove('active', 'bg-primary', 'text-on-primary', 'shadow-sm');
+        btn.classList.add('text-on-surface-variant');
+      });
+      this.classList.add('active', 'bg-primary', 'text-on-primary', 'shadow-sm');
+      this.classList.remove('text-on-surface-variant');
+    });
+  });
+
+  // Mise en évidence de l'onglet actif dans la barre de navigation
+  const navItems = document.querySelectorAll('nav a');
+  navItems.forEach(item => {
+    if (item.getAttribute('data-path') === 'classement') {
+      item.classList.remove('text-on-surface-variant');
+      item.classList.add('text-primary');
+      const icon = item.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    } else {
+      item.classList.remove('text-primary');
+      item.classList.add('text-on-surface-variant');
+    }
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(22,27,43,0.04)]" data-active-classes="text-primary"><div class="flex justify-around items-center h-16 px-space-md max-w-lg mx-auto"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant transition-colors active:scale-95" data-path="accueil" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-md text-label-md mt-0.5">Accueil</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant transition-colors active:scale-95" data-path="jouer" href="#"><div class="w-10 h-10 -mt-3 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-[0_4px_14px_rgba(70,72,212,0.35)]"><span class="material-symbols-outlined text-[24px]">sports_esports</span></div><span class="font-label-md text-label-md mt-0.5">Jouer</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 transition-colors active:scale-95 text-primary" data-path="classement" href="#"><span class="material-symbols-outlined text-[24px]">leaderboard</span><span class="font-label-md text-label-md mt-0.5">Classement</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant transition-colors active:scale-95" data-path="profil" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-md text-label-md mt-0.5">Profil</span></a></div></nav></body></html>

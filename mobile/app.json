@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Otakukritere",
+    "slug": "otakukritere",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.otakukritere.app"
+    },
+    "android": {
+      "package": "com.otakukritere.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#4648d4"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}

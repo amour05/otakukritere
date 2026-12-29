@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><title>Mon Perso</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#fffbff", "on-primary": "#ffffff", "on-error": "#ffffff", "tertiary-fixed-dim": "#4edea3", "secondary-container": "#9c48ea", "outline-variant": "#c7c4d7", "on-tertiary-fixed": "#002113", "on-secondary": "#ffffff", "on-primary-fixed": "#07006c", "surface-tint": "#494bd6", "tertiary-container": "#00885d", "secondary": "#8127cf", "on-secondary-fixed": "#2c0051", "surface-container": "#ebedff", "surface-container-low": "#f3f3ff", "tertiary-fixed": "#6ffbbe", "primary-container": "#6063ee", "primary-fixed-dim": "#c0c1ff", "background": "#faf8ff", "on-tertiary-fixed-variant": "#005236", "inverse-on-surface": "#eff0ff", "on-tertiary": "#ffffff", "surface-container-lowest": "#ffffff", "primary": "#4648d4", "surface-variant": "#dee1f9", "surface-container-highest": "#dee1f9", "on-surface-variant": "#464554", "inverse-surface": "#2b3041", "surface-dim": "#d5d9f0", "on-surface": "#161b2b", "on-primary-fixed-variant": "#2f2ebe", "surface-container-high": "#e3e7fe", "surface": "#faf8ff", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "error": "#ba1a1a", "secondary-fixed-dim": "#ddb7ff", "secondary-fixed": "#f0dbff", "on-background": "#161b2b", "primary-fixed": "#e1e0ff", "on-secondary-fixed-variant": "#6900b3", "inverse-primary": "#c0c1ff", "error-container": "#ffdad6", "outline": "#767586", "on-tertiary-container": "#000703", "tertiary": "#006c49", "on-primary-container": "#fffbff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem", "margin": "1.25rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2.25rem", "gutter": "1rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "label-tag": ["Montserrat"], "display-hero-mobile": ["Montserrat"], "headline-md": ["Montserrat"], "headline-lg": ["Montserrat"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "display-hero": ["Montserrat"], "headline-sm": ["Montserrat"], "score-display": ["Montserrat"], "label-md": ["Plus Jakarta Sans"], "score-display-mobile": ["Montserrat"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "label-tag": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "display-hero": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "score-display": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "score-display-mobile": ["28px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "800" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(22,27,43,0.03)] pt-safe"><div class="h-16 px-space-sm flex items-center justify-between"><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full transition-colors hover:bg-surface-container-high/40 active:scale-95" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><img alt="Logo Mon Perso MP" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xt-aKj3rfE4nQ0kPX3dT8vcRQ5a3rSyT9PNuTxf0WsSLo5c85cuoSbrXhyub8EHPjGiFUhxraI47E7jgxSRwakzprjtthKpRlg0npZLSQxUE6GeXvHd-LznfhirOcKsUef4xHgQMHSaKlpp8ZSG4AuVNpKV_ySUvl7bwsr5m2TV5ZcHKtu2_AnLI7Rhn0cJehTp130brsEsD9vIV33ZN8_9nZdM0AHMuLV_cLwlCSgZOiZUXajW8Pr3Hw"/><h1 class="font-headline-sm text-headline-sm text-on-surface ml-space-xs leading-none">Session De Quiz</h1></div><div class="pr-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(70,72,212,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs9bCZAmINa9xpkR40O7BzTO4f-xb6KlkHC4pNt-RxyV5i71_yFSkNHeniTX1f-hBP1H0rbk7jTkiy3uNjOJSpwbamuGsp1ZPMjxmQd_xgB4ooyPTl-x3sSpOwZ_M6lqJ4EXpxzeUK1nrZ1UOe58lJQ2aP-Lhs_zZ4JvM6JZwTfq9VYBM2Ucka2Ljd5GkxjQkZDSPqMeAIBk739azf49dCI2ZGMi9hLUesFbej2aKUfgbEIm8OeVNFpQ"/></div></div></header><main class="flex flex-col flex-1 relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-[480px] mx-auto w-full px-margin-mobile py-space-sm flex flex-col gap-space-md">
+<!-- Top Match Context -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-tag text-label-tag uppercase">
+          Manche 3 / 10
+        </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label-tag text-label-tag uppercase">
+<span class="material-symbols-outlined text-[14px]">timer_off</span>
+          Tentative échouée
+        </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">group</span>
+<span>Tour 1</span>
+</div>
+</div>
+<!-- Main Feedback Hero Box -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_4px_20px_-2px_rgba(11,16,32,0.04),0_2px_6px_-1px_rgba(11,16,32,0.02)] flex flex-col items-center text-center relative overflow-hidden">
+<!-- Soft Ambient Glow Gradient Behind Badge -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-32 bg-error/10 rounded-full blur-2xl pointer-events-none"></div>
+<!-- Icon Disc -->
+<div class="w-14 h-14 rounded-full bg-error-container text-error flex items-center justify-center mb-space-sm relative z-10">
+<span class="material-symbols-outlined text-[30px]">close</span>
+</div>
+<!-- State Title & Subtitle -->
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight mb-1 relative z-10">
+        Pas tout à fait...
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md relative z-10">
+        Proposition soumise par <span class="font-label-lg text-label-lg text-primary">Amour</span>
+</p>
+<!-- Proposed Character Card Snippet -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-md mb-space-md relative z-10 text-left">
+<div class="w-14 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Stylized modern anime portrait of Itachi Uchiha with gentle focused eyes against an elegant soft violet ambient backdrop, high-end clean vector illustration aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhphOFidqjMLzt4ZUhcGU-nvE8xhcfM9dpuMp3sKYERhAjyEsXPA8PG4RVzC6csizc5S4uBbpbA5eeHiC4wBbqKooCaaTaqtm5JDwstDRleJ2NARGdH1p9SXJUsp944qkipbeX-4lSiaauYcS71Gv34yjmTRbXwuMr4OCPOb7NyjV-k79m1J-uYZeLSUHpnJtbUzyJpmF2MnwWYAJjcsCEetyQ58cD1G8wZRTDmxY9bxN63o7OU2z-jQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase bg-surface-container px-1.5 py-0.5 rounded">Naruto Shippuden</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Itachi Uchiha</h3>
+</div>
+<!-- Penalty Badge -->
+<div class="flex-shrink-0 bg-error-container text-on-error-container px-space-sm py-1.5 rounded-lg flex flex-col items-center">
+<span class="font-score-display-mobile text-score-display-mobile leading-none font-bold text-error">-5</span>
+<span class="font-label-tag text-label-tag uppercase font-bold tracking-wider">points</span>
+</div>
+</div>
+<!-- Educational Breakdown Explainer -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-sm text-left flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px] mt-0.5 flex-shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Itachi Uchiha est un membre emblématique de l'Akatsuki (manteau aux nuages rouges), ce qui invalide le critère 3.
+        </p>
+</div>
+</div>
+<!-- Criteria Breakdown Section -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_20px_-2px_rgba(11,16,32,0.04),0_2px_6px_-1px_rgba(11,16,32,0.02)] flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface">Vérification des critères</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">2/3 Validés</span>
+</div>
+<!-- Criterion 1 : Valid -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-tertiary-container/10">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">Vient de Naruto</span>
+<span class="font-label-tag text-label-tag text-tertiary">Critère 1 validé</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[20px] ml-space-xs">verified</span>
+</div>
+<!-- Criterion 2 : Valid -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-tertiary-container/10">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">Maîtrise le feu</span>
+<span class="font-label-tag text-label-tag text-tertiary">Critère 2 validé</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[20px] ml-space-xs">verified</span>
+</div>
+<!-- Criterion 3 : Failed -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-error-container/40">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-error text-on-error flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">N'est pas membre de l'Akatsuki</span>
+<span class="font-label-tag text-label-tag text-error">Échoué • Fait partie de l'organisation</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-error text-[20px] ml-space-xs">cancel</span>
+</div>
+</div>
+<!-- Live Round Leaderboard Preview -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_20px_-2px_rgba(11,16,32,0.04),0_2px_6px_-1px_rgba(11,16,32,0.02)] flex flex-col gap-space-xs">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface">Scores de la manche</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">Mise à jour en direct</span>
+</div>
+<!-- Row 1: Amour (Active Penalty) -->
+<div class="flex items-center justify-between py-space-xs px-space-sm rounded-lg bg-surface-container-high/40">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Avatar portrait of player Amour, cheerful anime-style gamer with purple hair and sleek headphones, bright warm lighting on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv_m26TCQfbVaW3Z9-TC6o17Bb_-G4ykVNRimXUY9P-lD0MJGFv9PiGkxBIY3v-LCCpmMEBS6tGQiibkLHxQ5lDsWyddMtJ8NrVhatj257pOQR7_99shwrAsXmsI7rMyEXbWBtVmy2I72C8waFL_vYE2abBlj2D99hdpBNE7tKG_JNetHHh51AvE-G7N7H4qzb-CLfDKt9PbkIrspLhHZGZxwSIWSXKJ6Gzd9HVpHNiJDmn4DtKAp7Xw"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-error text-on-error flex items-center justify-center text-[9px] font-bold">
+              -5
+            </div>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Amour</span>
+<span class="font-label-tag text-label-tag text-error">Pénalité appliquée</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-on-surface">10 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+</div>
+</div>
+<!-- Row 2: Clovis -->
+<div class="flex items-center justify-between py-space-xs px-space-sm rounded-lg">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Avatar portrait of player Clovis, focused anime aesthetic with dark messy hair and glasses, minimalist studio lighting on soft lavender" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM5lt3aV8CbCstAx0Xm0o1T1IRNyX_iCKWojJdR-54q-01a23n_eP_r-tqXuHEMWEpSajDg3vuy7uqzFknyz-p5lhqTs1icgf_CoekRLaQfEf1dzIYvaTBAejMIybrEI5CgO_v_HdTFvvJwvMqj-HdA45ltwUHSv7ZqWKddSTwtkxSaGmF-ZSntfH0rbjGjJrZVS5uDsJqFNuX7LqQYZshL_3vF9ejyHdpf0Vl6Wpa_jVRUpViP2Guig"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Clovis</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant">En attente</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-on-surface">10 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+</div>
+</div>
+<!-- Row 3: Gilles -->
+<div class="flex items-center justify-between py-space-xs px-space-sm rounded-lg">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Avatar portrait of player Gilles, stylized confident anime guy with light brown spiky hair and modern jacket, soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeJlo8C4elki-YmvTB8P7QaVz7Z3PK5pgukpRTZbwFqAKVPVQ-v_2RTzV7OafKJaWCaGnWAo9Rr9-Ir49By3WTfzDR4Y_0_tQC_n35N9k1QCp_AElHoMH6blvJtVlRZZQeSfellQH7ivg4WbsCEbVjCwjpXmSzbs9fOAzUWHmc_dvpewuOI32emyJJogM_CeFKPjUEMMzLsPGa99lb_aN7D3LVdl7uGfRbkP4DJXcv4lxC_Kvf7BRreg"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Gilles</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant">Prochain joueur</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-on-surface">5 <span class="font-body-sm text-body-sm text-on-surface-variant">pts</span></span>
+</div>
+</div>
+</div>
+<!-- Bottom Action Dock Area -->
+<div class="pt-space-xs pb-space-sm flex flex-col gap-space-xs">
+<button class="w-full h-14 bg-gradient-to-r from-primary to-secondary text-on-primary rounded-full font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md transition-transform active:scale-[0.98]" id="continue-btn">
+<span>Continuer la manche</span>
+<span class="font-label-tag text-label-tag bg-on-primary/20 px-2 py-0.5 rounded-full" id="countdown-tag">5s</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full h-10 bg-transparent text-on-surface-variant font-label-md text-label-md flex items-center justify-center gap-1 hover:text-on-surface transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined text-[16px]">skip_next</span>
+        Passer immédiatement au joueur suivant (Clovis)
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Subtle auto-advance countdown interaction
+  (function() {
+    let timeLeft = 5;
+    const countdownTag = document.getElementById('countdown-tag');
+    if (!countdownTag) return;
+    const interval = setInterval(() => {
+      timeLeft -= 1;
+      if (timeLeft <= 0) {
+        clearInterval(interval);
+        countdownTag.textContent = 'Go !';
+      } else {
+        countdownTag.textContent = timeLeft + 's';
+      }
+    }, 1000);
+  })();
+</script></main></body></html>

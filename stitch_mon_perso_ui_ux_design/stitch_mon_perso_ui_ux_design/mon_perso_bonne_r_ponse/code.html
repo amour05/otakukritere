@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><title>Mon Perso</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#fffbff", "on-primary": "#ffffff", "on-error": "#ffffff", "tertiary-fixed-dim": "#4edea3", "secondary-container": "#9c48ea", "outline-variant": "#c7c4d7", "on-tertiary-fixed": "#002113", "on-secondary": "#ffffff", "on-primary-fixed": "#07006c", "surface-tint": "#494bd6", "tertiary-container": "#00885d", "secondary": "#8127cf", "on-secondary-fixed": "#2c0051", "surface-container": "#ebedff", "surface-container-low": "#f3f3ff", "tertiary-fixed": "#6ffbbe", "primary-container": "#6063ee", "primary-fixed-dim": "#c0c1ff", "background": "#faf8ff", "on-tertiary-fixed-variant": "#005236", "inverse-on-surface": "#eff0ff", "on-tertiary": "#ffffff", "surface-container-lowest": "#ffffff", "primary": "#4648d4", "surface-variant": "#dee1f9", "surface-container-highest": "#dee1f9", "on-surface-variant": "#464554", "inverse-surface": "#2b3041", "surface-dim": "#d5d9f0", "on-surface": "#161b2b", "on-primary-fixed-variant": "#2f2ebe", "surface-container-high": "#e3e7fe", "surface": "#faf8ff", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "error": "#ba1a1a", "secondary-fixed-dim": "#ddb7ff", "secondary-fixed": "#f0dbff", "on-background": "#161b2b", "primary-fixed": "#e1e0ff", "on-secondary-fixed-variant": "#6900b3", "inverse-primary": "#c0c1ff", "error-container": "#ffdad6", "outline": "#767586", "on-tertiary-container": "#000703", "tertiary": "#006c49", "on-primary-container": "#fffbff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem", "margin": "1.25rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2.25rem", "gutter": "1rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "label-tag": ["Montserrat"], "display-hero-mobile": ["Montserrat"], "headline-md": ["Montserrat"], "headline-lg": ["Montserrat"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "display-hero": ["Montserrat"], "headline-sm": ["Montserrat"], "score-display": ["Montserrat"], "label-md": ["Plus Jakarta Sans"], "score-display-mobile": ["Montserrat"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "label-tag": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "display-hero": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "score-display": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "score-display-mobile": ["28px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "800" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(22,27,43,0.03)] pt-safe"><div class="h-16 px-space-sm flex items-center justify-between"><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full transition-colors hover:bg-surface-container-high/40 active:scale-95" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><img alt="Logo Mon Perso MP" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xt-aKj3rfE4nQ0kPX3dT8vcRQ5a3rSyT9PNuTxf0WsSLo5c85cuoSbrXhyub8EHPjGiFUhxraI47E7jgxSRwakzprjtthKpRlg0npZLSQxUE6GeXvHd-LznfhirOcKsUef4xHgQMHSaKlpp8ZSG4AuVNpKV_ySUvl7bwsr5m2TV5ZcHKtu2_AnLI7Rhn0cJehTp130brsEsD9vIV33ZN8_9nZdM0AHMuLV_cLwlCSgZOiZUXajW8Pr3Hw"/><h1 class="font-headline-sm text-headline-sm text-on-surface ml-space-xs leading-none">Session De Quiz</h1></div><div class="pr-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(70,72,212,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs9bCZAmINa9xpkR40O7BzTO4f-xb6KlkHC4pNt-RxyV5i71_yFSkNHeniTX1f-hBP1H0rbk7jTkiy3uNjOJSpwbamuGsp1ZPMjxmQd_xgB4ooyPTl-x3sSpOwZ_M6lqJ4EXpxzeUK1nrZ1UOe58lJQ2aP-Lhs_zZ4JvM6JZwTfq9VYBM2Ucka2Ljd5GkxjQkZDSPqMeAIBk739azf49dCI2ZGMi9hLUesFbej2aKUfgbEIm8OeVNFpQ"/></div></div></header><main class="flex flex-col flex-1 relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full px-margin-mobile sm:px-margin pb-space-xl">
+<!-- Status & Round Sub-bar -->
+<div class="flex items-center justify-between py-space-sm mb-space-xs">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-tag text-label-tag tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+      Manche 3 / 10 • Résolu
+    </div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span id="auto-timer-badge">3s</span>
+</div>
+</div>
+<!-- Hero Feedback Announcement -->
+<div class="text-center my-space-sm">
+<div class="inline-flex items-center gap-2 px-space-md py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed mb-space-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-lg text-label-lg tracking-tight">Bonne réponse !</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md">Indices déverrouillés avec succès</p>
+</div>
+<!-- Character Showcase Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-[0_4px_20px_-2px_rgba(11,16,32,0.04),0_2px_6px_-1px_rgba(11,16,32,0.02)] mb-space-md">
+<div class="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-surface-container opacity-60 pointer-events-none blur-2xl"></div>
+<div class="flex items-center gap-space-md mb-space-md">
+<div class="relative flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden shadow-md bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="High quality artistic portrait of anime character Sasuke Uchiha with dark hair, intense focused gaze, and subtle dark blue aura, modern editorial luxury visual style with soft ambient lighting and studio finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9V4id-1gPA6PDPfHedg_Hr7GWxQNQ2h1iyl4mmB0QqvYerwtXjmQmmnwSE1DT1XmLL4k9ncSUsQB0FhpxJ1CmrfEHPSyfjpaj8xbCaMV_FADcq_EnZLd8m4hCKDYArMWhi-URTwZMJCCiygm_zW6wQRME-CLj7d-d9gqWBxPyySeCZpoUYVF3b5Hutx-ZSWAYIgRqvwy-c6CT604slCa6ziFy7AqoXvsT-xpPWc0TVvwPgjFwibAWwA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="inline-flex items-center gap-1.5 self-start px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-tag text-label-tag uppercase tracking-wide mb-1">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+          Personnage démasqué
+        </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight truncate">Sasuke Uchiha</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Attribué à <span class="font-label-lg text-primary">Amour</span></p>
+</div>
+</div>
+<!-- Points Card -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Gain immédiat</p>
+<p class="font-body-sm text-body-sm text-on-surface">Réflexe parfait</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-score-display-mobile text-score-display-mobile text-tertiary tracking-tight font-extrabold">+5 pts</span>
+</div>
+</div>
+<!-- Criteria Validations -->
+<div class="space-y-space-xs">
+<p class="font-label-tag text-label-tag uppercase tracking-wider text-on-surface-variant mb-2">Critères validés</p>
+<div class="flex items-center gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest shadow-[0_1px_4px_rgba(11,16,32,0.03)]">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Vient de Naruto</span>
+</div>
+<div class="flex items-center gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest shadow-[0_1px_4px_rgba(11,16,32,0.03)]">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Maîtrise le feu</span>
+</div>
+<div class="flex items-center gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest shadow-[0_1px_4px_rgba(11,16,32,0.03)]">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">N'est pas membre de l'Akatsuki</span>
+</div>
+</div>
+</div>
+<!-- Live Lobby Bar -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-[0_4px_20px_-2px_rgba(11,16,32,0.04),0_2px_6px_-1px_rgba(11,16,32,0.02)] mb-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-tag text-label-tag uppercase tracking-wider text-on-surface-variant">Lobby en direct</span>
+<span class="flex items-center gap-1 font-label-md text-label-md text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+        Actualisé
+      </span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs">
+<!-- Player 1: Leader & Winner -->
+<div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-high/60 text-center">
+<div class="relative mb-1">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-headline-sm text-headline-sm">
+            A
+          </div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[10px] font-bold">1</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate w-full">Amour</span>
+<span class="font-body-sm text-body-sm text-tertiary font-bold">20 pts <span class="text-[10px] opacity-80">(+5)</span></span>
+</div>
+<!-- Player 2 -->
+<div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low text-center">
+<div class="relative mb-1">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-headline-sm text-headline-sm">
+            C
+          </div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center text-[10px] font-bold">2</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full">Clovis</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-semibold">10 pts</span>
+</div>
+<!-- Player 3 -->
+<div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low text-center">
+<div class="relative mb-1">
+<div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant font-headline-sm text-headline-sm">
+            G
+          </div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center text-[10px] font-bold">3</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate w-full">Gilles</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-semibold">5 pts</span>
+</div>
+</div>
+</div>
+<!-- Progression Bar for Auto-Next -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mb-space-sm">
+<div class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-1000 ease-linear w-full" id="countdown-progress"></div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-14 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary font-headline-sm text-headline-sm shadow-[0_12px_32px_-4px_rgba(99,102,241,0.25)] active:scale-[0.99] transition-transform flex items-center justify-center gap-2" id="next-round-btn">
+<span>Manche suivante</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+    Passe automatiquement dans <span id="auto-timer-text">3</span>s
+  </p>
+</div>
+<script>
+  (function() {
+    let timeLeft = 3;
+    const timerBadge = document.getElementById('auto-timer-badge');
+    const timerText = document.getElementById('auto-timer-text');
+    const progressBar = document.getElementById('countdown-progress');
+    const nextBtn = document.getElementById('next-round-btn');
+
+    const interval = setInterval(() => {
+      timeLeft -= 1;
+      if (timerBadge) timerBadge.textContent = timeLeft + 's';
+      if (timerText) timerText.textContent = timeLeft;
+      if (progressBar) {
+        progressBar.style.width = ((timeLeft / 3) * 100) + '%';
+      }
+
+      if (timeLeft <= 0) {
+        clearInterval(interval);
+        handleNextRound();
+      }
+    }, 1000);
+
+    function handleNextRound() {
+      if (nextBtn) {
+        nextBtn.classList.add('opacity-80');
+        nextBtn.innerHTML = '<span>Chargement...</span>';
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        clearInterval(interval);
+        handleNextRound();
+      });
+    }
+  })();
+</script></main></body></html>

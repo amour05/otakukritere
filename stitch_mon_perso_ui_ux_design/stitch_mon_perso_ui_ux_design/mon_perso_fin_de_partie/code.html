@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><title>Mon Perso</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#fffbff", "on-primary": "#ffffff", "on-error": "#ffffff", "tertiary-fixed-dim": "#4edea3", "secondary-container": "#9c48ea", "outline-variant": "#c7c4d7", "on-tertiary-fixed": "#002113", "on-secondary": "#ffffff", "on-primary-fixed": "#07006c", "surface-tint": "#494bd6", "tertiary-container": "#00885d", "secondary": "#8127cf", "on-secondary-fixed": "#2c0051", "surface-container": "#ebedff", "surface-container-low": "#f3f3ff", "tertiary-fixed": "#6ffbbe", "primary-container": "#6063ee", "primary-fixed-dim": "#c0c1ff", "background": "#faf8ff", "on-tertiary-fixed-variant": "#005236", "inverse-on-surface": "#eff0ff", "on-tertiary": "#ffffff", "surface-container-lowest": "#ffffff", "primary": "#4648d4", "surface-variant": "#dee1f9", "surface-container-highest": "#dee1f9", "on-surface-variant": "#464554", "inverse-surface": "#2b3041", "surface-dim": "#d5d9f0", "on-surface": "#161b2b", "on-primary-fixed-variant": "#2f2ebe", "surface-container-high": "#e3e7fe", "surface": "#faf8ff", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "error": "#ba1a1a", "secondary-fixed-dim": "#ddb7ff", "secondary-fixed": "#f0dbff", "on-background": "#161b2b", "primary-fixed": "#e1e0ff", "on-secondary-fixed-variant": "#6900b3", "inverse-primary": "#c0c1ff", "error-container": "#ffdad6", "outline": "#767586", "on-tertiary-container": "#000703", "tertiary": "#006c49", "on-primary-container": "#fffbff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem", "margin": "1.25rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2.25rem", "gutter": "1rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "label-tag": ["Montserrat"], "display-hero-mobile": ["Montserrat"], "headline-md": ["Montserrat"], "headline-lg": ["Montserrat"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "display-hero": ["Montserrat"], "headline-sm": ["Montserrat"], "score-display": ["Montserrat"], "label-md": ["Plus Jakarta Sans"], "score-display-mobile": ["Montserrat"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "label-tag": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "display-hero": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "score-display": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "score-display-mobile": ["28px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "800" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(22,27,43,0.03)] pt-safe"><div class="h-16 px-space-sm flex items-center justify-between"><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full transition-colors hover:bg-surface-container-high/40 active:scale-95" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><img alt="Logo Mon Perso MP" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xt-aKj3rfE4nQ0kPX3dT8vcRQ5a3rSyT9PNuTxf0WsSLo5c85cuoSbrXhyub8EHPjGiFUhxraI47E7jgxSRwakzprjtthKpRlg0npZLSQxUE6GeXvHd-LznfhirOcKsUef4xHgQMHSaKlpp8ZSG4AuVNpKV_ySUvl7bwsr5m2TV5ZcHKtu2_AnLI7Rhn0cJehTp130brsEsD9vIV33ZN8_9nZdM0AHMuLV_cLwlCSgZOiZUXajW8Pr3Hw"/><h1 class="font-headline-sm text-headline-sm text-on-surface ml-space-xs leading-none">Résultats Du Match</h1></div><div class="pr-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(70,72,212,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs9bCZAmINa9xpkR40O7BzTO4f-xb6KlkHC4pNt-RxyV5i71_yFSkNHeniTX1f-hBP1H0rbk7jTkiy3uNjOJSpwbamuGsp1ZPMjxmQd_xgB4ooyPTl-x3sSpOwZ_M6lqJ4EXpxzeUK1nrZ1UOe58lJQ2aP-Lhs_zZ4JvM6JZwTfq9VYBM2Ucka2Ljd5GkxjQkZDSPqMeAIBk739azf49dCI2ZGMi9hLUesFbej2aKUfgbEIm8OeVNFpQ"/></div></div></header><main class="flex flex-col flex-1 relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full max-w-[480px] mx-auto px-margin-mobile pb-space-xl">
+<!-- Status & Session Banner -->
+<div class="flex flex-col items-center text-center mt-space-md mb-space-lg">
+<div class="inline-flex items-center gap-space-xs bg-surface-container-high text-on-surface-variant px-space-md py-1 rounded-full mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span class="font-label-tag text-label-tag uppercase tracking-wider">Manche 10 / 10 complétée</span>
+</div>
+<h2 class="font-display-hero-mobile text-display-hero-mobile text-on-surface">Partie terminée</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Duel acharné sur l'univers Shōnen</p>
+</div>
+<!-- Modern Editorial Podium -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-md mb-space-lg overflow-hidden">
+<!-- Subtle luminous background glow -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-3 gap-space-xs items-end pt-space-md pb-space-xs relative z-10">
+<!-- 2nd Place: Clovis -->
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-space-xs">
+<div class="w-14 h-14 rounded-full overflow-hidden shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern anime styled avatar portrait of a cool strategist with silver hair wearing a chic minimalist high-neck dark blue jacket against a soft studio lighting backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNd0JXtrxOiF1NoaGd34zHglrdgn5178KVJDR8JF-KaisMuS1VANZqScPknhLpuRu-2xUWPUfXUeIydLm093e3hdNIIQFWPrYpFknNAcz0sr7gKjMN0HHx3jp1XVdAuk-2i0iEdfvpvCvd71JrfLNh-ztJXczYnVP8cHsmJ3zoy3YbRXD9bvvYQdaQygvAlA6BZRsVeGzO_A0yCdU59EjbB63_MiGEPYp_u82Gsu6k4eFLU_2zQtC9ow"/>
+</div>
+<span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-tag text-label-tag shadow-sm">2</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface truncate w-full px-1">Clovis</p>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">95</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">pts</span>
+<!-- Pedestal Tier -->
+<div class="w-full h-16 bg-surface-container-low rounded-t-lg mt-space-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-[22px]">military_tech</span>
+</div>
+</div>
+<!-- 1st Place: Amour (Champion) -->
+<div class="flex flex-col items-center text-center relative -top-3">
+<!-- Crown Floating Indicator -->
+<div class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr from-primary to-secondary text-on-primary shadow-md mb-1 animate-bounce">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="relative mb-space-xs">
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-md p-0.5 bg-gradient-to-tr from-primary to-secondary">
+<div class="w-full h-full rounded-full overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Premium clean digital anime portrait illustration of Amour, a charismatic confident winner with indigo highlights and warm focused amber eyes, luminous studio rim lighting, elegant composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWv69F9MWVLGU8A0m-Wk-ZXf3zAF063L1xg07bYFUPQleRPEJEDhTN7E669w73svUrthzpYtiAySWqNQ65CH7NkrHpBRZKSLeptOS-DnvwTIjAPq7OaVOOzwwVN4jz4fGKH1B4-z5QVKfyC11evTtJL5ZJq_7bsfFREe756RcLkZYvq57GgqYeX5vUaweNG_Lt7xeqUel-LUijVTdgzcEX_GlnuTGVB2gIUoJkfvPLa5zb2TIV26Sd6w"/>
+</div>
+</div>
+<span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-tag text-label-tag font-bold shadow-md">1</span>
+</div>
+<div class="flex items-center gap-1 max-w-full px-1">
+<p class="font-label-lg text-label-lg text-on-surface font-bold truncate">Amour</p>
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-score-display-mobile text-score-display-mobile text-primary font-bold mt-0.5">120</span>
+<span class="font-label-tag text-label-tag text-secondary uppercase font-bold tracking-wide">Vainqueur</span>
+<!-- Pedestal Tier -->
+<div class="w-full h-24 bg-gradient-to-t from-primary/15 to-surface-container-high rounded-t-xl mt-space-sm flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+</div>
+<!-- 3rd Place: Gilles -->
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-space-xs">
+<div class="w-14 h-14 rounded-full overflow-hidden shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Digital stylized anime portrait of Gilles, a friendly young competitor with warm brown messy hair and a sleek athletic dark violet hoodie, minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqLkYjU8K0Jk4gSnjZn_IBLN2e8-MYMe2iJoyX2ug8GJGD64McKqnXNCMx5wt0ergrLXnon4VI_V55dPZlseJMcX0mYo9hXFrAvbTtdMx0LZ5JuNizw6Ew3X0E-IyYWANZT_25gAnhHnXsar4fzCSiD1gqL8i3UoV4POE2yPsKjhTigS09OgEP4LjIHXukACi-vu_67-aa-iZi5g312cFZ7v1gIj-Sm02B8vpdz3qcLK7uKVuR1vgzaw"/>
+</div>
+<span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-tag text-label-tag shadow-sm">3</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface truncate w-full px-1">Gilles</p>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">80</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">pts</span>
+<!-- Pedestal Tier -->
+<div class="w-full h-12 bg-surface-container-low rounded-t-lg mt-space-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[20px]">workspace_premium</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Performance Bento Grid (Amour) -->
+<div class="mb-space-lg">
+<div class="flex items-center justify-between mb-space-sm px-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Statistiques d'Amour</h3>
+<span class="font-label-tag text-label-tag bg-primary-fixed text-on-primary-fixed px-space-sm py-0.5 rounded-full uppercase">Rang #1</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Metric 1: Accuracy -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Bonnes réponses</span>
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</div>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">8</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 10</span>
+</div>
+<!-- Micro Progress Bar -->
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<!-- Metric 2: Streak -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Meilleure série</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-secondary">5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">d'affilée</span>
+</div>
+<span class="font-label-tag text-label-tag text-tertiary mt-2 block font-bold">Sans faute R4-R8</span>
+</div>
+</div>
+<!-- Metric 3: Response Speed -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Temps moyen</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</div>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">4.8</span>
+<span class="font-body-md text-body-md text-on-surface-variant">s</span>
+</div>
+<span class="font-label-tag text-label-tag text-on-surface-variant mt-2 block">Plus rapide du lobby</span>
+</div>
+</div>
+<!-- Metric 4: Success Rate -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Précision</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">percent</span>
+</div>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-primary">80</span>
+<span class="font-body-md text-body-md text-primary">%</span>
+</div>
+<span class="font-label-tag text-label-tag text-tertiary mt-2 block font-bold">+14% vs moyenne</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Social Proof Moment -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-lg flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Nouveau palier atteint !</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">+35 XP gagnés • Titre "Maître Otaku" débloqué</span>
+</div>
+</div>
+<!-- Interactive Primary Action Tray -->
+<div class="flex flex-col gap-space-sm mt-auto">
+<!-- Rematch Button (Primary Gradient) -->
+<button class="w-full h-14 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-space-xs shadow-md transition-all active:scale-[0.98]" id="rematch-btn">
+<span class="material-symbols-outlined text-[22px]">replay</span>
+<span>Rejouer</span>
+</button>
+<!-- Share Button (Secondary Refined) -->
+<button class="w-full h-14 rounded-full bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-sm transition-colors hover:bg-surface-container-low active:scale-[0.98]" id="share-btn">
+<span class="material-symbols-outlined text-[20px] text-primary">ios_share</span>
+<span>Partager le résultat</span>
+</button>
+<!-- Home Link -->
+<button class="py-space-sm text-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors active:opacity-75" onclick="history.back()">
+      Quitter vers l'accueil
+    </button>
+</div>
+</div>
+<script>
+  // Subtle tactile interaction handling
+  const shareBtn = document.getElementById('share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Mon Perso - Victoire de manche',
+        text: 'Amour a remporté la partie anime avec 120 points et 80% de précision ! Viens défier le classement.',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {
+          // User dismissed or failed gracefully
+        }
+      } else {
+        // Fallback visual feedback
+        const label = shareBtn.querySelector('span:last-child');
+        const originalText = label.textContent;
+        label.textContent = 'Lien copié dans le presse-papier !';
+        setTimeout(() => {
+          label.textContent = originalText;
+        }, 2200);
+      }
+    });
+  }
+
+  const rematchBtn = document.getElementById('rematch-btn');
+  if (rematchBtn) {
+    rematchBtn.addEventListener('click', () => {
+      rematchBtn.classList.add('opacity-90');
+      setTimeout(() => {
+        window.location.reload();
+      }, 150);
+    });
+  }
+</script></main></body></html>

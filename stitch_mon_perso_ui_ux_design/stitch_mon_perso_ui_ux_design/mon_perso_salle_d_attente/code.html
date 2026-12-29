@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><title>Mon Perso</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#fffbff", "on-primary": "#ffffff", "on-error": "#ffffff", "tertiary-fixed-dim": "#4edea3", "secondary-container": "#9c48ea", "outline-variant": "#c7c4d7", "on-tertiary-fixed": "#002113", "on-secondary": "#ffffff", "on-primary-fixed": "#07006c", "surface-tint": "#494bd6", "tertiary-container": "#00885d", "secondary": "#8127cf", "on-secondary-fixed": "#2c0051", "surface-container": "#ebedff", "surface-container-low": "#f3f3ff", "tertiary-fixed": "#6ffbbe", "primary-container": "#6063ee", "primary-fixed-dim": "#c0c1ff", "background": "#faf8ff", "on-tertiary-fixed-variant": "#005236", "inverse-on-surface": "#eff0ff", "on-tertiary": "#ffffff", "surface-container-lowest": "#ffffff", "primary": "#4648d4", "surface-variant": "#dee1f9", "surface-container-highest": "#dee1f9", "on-surface-variant": "#464554", "inverse-surface": "#2b3041", "surface-dim": "#d5d9f0", "on-surface": "#161b2b", "on-primary-fixed-variant": "#2f2ebe", "surface-container-high": "#e3e7fe", "surface": "#faf8ff", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "error": "#ba1a1a", "secondary-fixed-dim": "#ddb7ff", "secondary-fixed": "#f0dbff", "on-background": "#161b2b", "primary-fixed": "#e1e0ff", "on-secondary-fixed-variant": "#6900b3", "inverse-primary": "#c0c1ff", "error-container": "#ffdad6", "outline": "#767586", "on-tertiary-container": "#000703", "tertiary": "#006c49", "on-primary-container": "#fffbff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem", "margin": "1.25rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-xl": "2.25rem", "gutter": "1rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "label-tag": ["Montserrat"], "display-hero-mobile": ["Montserrat"], "headline-md": ["Montserrat"], "headline-lg": ["Montserrat"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "display-hero": ["Montserrat"], "headline-sm": ["Montserrat"], "score-display": ["Montserrat"], "label-md": ["Plus Jakarta Sans"], "score-display-mobile": ["Montserrat"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "label-tag": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "display-hero": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "score-display": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "score-display-mobile": ["28px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "800" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(22,27,43,0.03)] pt-safe"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Logo Mon Perso MP" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xt-aKj3rfE4nQ0kPX3dT8vcRQ5a3rSyT9PNuTxf0WsSLo5c85cuoSbrXhyub8EHPjGiFUhxraI47E7jgxSRwakzprjtthKpRlg0npZLSQxUE6GeXvHd-LznfhirOcKsUef4xHgQMHSaKlpp8ZSG4AuVNpKV_ySUvl7bwsr5m2TV5ZcHKtu2_AnLI7Rhn0cJehTp130brsEsD9vIV33ZN8_9nZdM0AHMuLV_cLwlCSgZOiZUXajW8Pr3Hw"/><div class="flex flex-col"><span class="font-label-tag text-label-tag text-on-surface-variant tracking-wider">MON PERSO</span><span class="font-headline-sm text-headline-sm text-on-surface leading-none">Jouer</span></div></div><div class="flex items-center gap-space-sm"><a class="w-11 h-11 flex items-center justify-center rounded-full transition-transform active:scale-95" data-path="profil" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(70,72,212,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs9bCZAmINa9xpkR40O7BzTO4f-xb6KlkHC4pNt-RxyV5i71_yFSkNHeniTX1f-hBP1H0rbk7jTkiy3uNjOJSpwbamuGsp1ZPMjxmQd_xgB4ooyPTl-x3sSpOwZ_M6lqJ4EXpxzeUK1nrZ1UOe58lJQ2aP-Lhs_zZ4JvM6JZwTfq9VYBM2Ucka2Ljd5GkxjQkZDSPqMeAIBk739azf49dCI2ZGMi9hLUesFbej2aKUfgbEIm8OeVNFpQ"/></a></div></div></header><main class="flex flex-col flex-1 relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-space-md py-space-sm max-w-lg mx-auto">
+<!-- En-tête de section -->
+<div class="flex flex-col mb-space-md">
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container text-primary">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-tag text-label-tag uppercase tracking-wider">Session Active</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">3/4</span>
+</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs font-bold">Salle d'attente</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">En attente des autres joueurs pour démarrer</p>
+</div>
+<!-- Carte Code de la partie -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_4px_20px_-2px_rgba(22,27,43,0.05)] relative overflow-hidden mb-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-tag text-label-tag uppercase text-on-surface-variant tracking-wider">Code de la partie</span>
+<span class="font-score-display-mobile text-score-display-mobile text-on-surface tracking-widest mt-0.5" id="party-code">AKR-4821</span>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-full bg-surface-container-low text-primary active:scale-95 transition-transform shadow-sm" id="copy-btn">
+<span class="material-symbols-outlined text-[18px]" id="copy-icon">content_copy</span>
+<span class="font-label-md text-label-md" id="copy-label">Copier</span>
+</button>
+</div>
+<!-- Feedback toast invisible inline -->
+<div class="hidden mt-space-sm pt-space-xs flex items-center gap-1.5 text-tertiary" id="copy-toast">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="font-label-md text-label-md">Code copié dans le presse-papier !</span>
+</div>
+</div>
+<!-- Liste des joueurs -->
+<div class="flex flex-col gap-space-sm mb-space-md">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-tag text-label-tag uppercase text-on-surface-variant">Membres de l'escouade</span>
+<span class="font-label-md text-label-md text-tertiary font-medium">3 prêts</span>
+</div>
+<!-- Joueur 1 (Toi - Hôte) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex items-center justify-between shadow-[0_2px_12px_rgba(22,27,43,0.03)]">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Stylized modern anime character avatar portrait, bright indigo lighting, joyful confident expression, smooth digital art style with soft gradients and crisp highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeWkipSptCDcOI4T8YNMDwWEdCRFDdWt4aianwzKc0S6h4c774PwyOVMR4OtO2MX18xNPOKXe3APCaQf5RPAoCdEmB70NMRzrxf1eQyY7heCAMYGgtGkJBrwSCvxlwJm7Wxdp-T6UcZSxR1r0mqp2j-lUbxjewxPHChgCK8PQRaQUYqdkRSl4mJ1FwTsStW3vbJ_ZXOFn5AB-crlLZgUuKXHEb-KTOnXsJeoHSRPIYH9qvlyl7h4CP0w"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[11px] shadow-sm">
+<span class="material-symbols-outlined text-[12px]">star</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Amour</span>
+<span class="font-label-md text-label-md text-on-surface-variant">(Toi)</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed font-label-tag text-label-tag">Hôte</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Prêt</span>
+</div>
+</div>
+<!-- Joueur 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex items-center justify-between shadow-[0_2px_12px_rgba(22,27,43,0.03)]">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Anime avatar portrait of a calm and cool gamer with glasses, futuristic streetwear, gentle lavender and blue ambient tones, high quality digital illustration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAykpIA4GlRRYHIu1Ltg6L0msnDWdZdGKLvWXJJ6yOfnreJtvsm-_emalYGrtQMMdzK7nKIynEC2AkCKhh7VRDRp3GtOVphD2TpZJXqG_Gg1Zf_0y8LZ9xFRK-LUji6vDr3YgXsoFdKwWWBONk0jwpNt3Zm3NN8tRAgA-CF1zyHWMrzmAj4k7sqzQ-KNYXtYvByEKjFCic8Rd2OX4R2DtyFOTuHsyjiki6fchLUKX-CfKKTYOb3EnFaaA"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Clovis</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Niv. 42 • Rival</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Prêt</span>
+</div>
+</div>
+<!-- Joueur 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex items-center justify-between shadow-[0_2px_12px_rgba(22,27,43,0.03)]">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Dynamic energetic anime boy character avatar with fiery orange highlights in hair, cheerful smile, competitive gaming jacket, vivid studio key lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp6sqk-f6vyjzh61HTjks0y3W8eeDeJNnNJXyORHIELY-jjnkpFErAfAGzSOm-IIFNyN-29-GeUzZg1ShlTeri_xmzxTDjflhKllRvThnV-Ts8AaASU0yNt9fuqqXrsIMbxhKm9akpMGGqcDSofwNWg2XRdl1iUHamKWY26jroE97aa9GH9ChD-AdhkHatryoMRQi80Vh9q1fKqoEDdIJcMVRyrJ2fssyLydBV6doqtDM-SyEATAgijg"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Gilles</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Niv. 28 • Challenger</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Prêt</span>
+</div>
+</div>
+<!-- Slot 4 (En attente) -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between border-2 border-dashed border-outline-variant/60 shadow-[0_2px_8px_rgba(22,27,43,0.01)]">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[24px] animate-pulse">person_add</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface-variant font-medium">En attente d'un joueur...</span>
+<span class="font-body-sm text-body-sm text-outline">Le salon est public</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</div>
+</div>
+</div>
+<!-- Paramètres résumés de la partie -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-tag text-label-tag uppercase text-on-surface-variant">Configuration de match</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">tune</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs text-on-surface">
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">rule</span>
+<div class="flex flex-col">
+<span class="font-label-tag text-label-tag text-on-surface-variant">CRITÈRES</span>
+<span class="font-label-md text-label-md font-bold">3 par manche</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">repeat</span>
+<div class="flex flex-col">
+<span class="font-label-tag text-label-tag text-on-surface-variant">DURÉE</span>
+<span class="font-label-md text-label-md font-bold">10 manches</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">videogame_asset</span>
+<div class="flex flex-col">
+<span class="font-label-tag text-label-tag text-on-surface-variant">MODE</span>
+<span class="font-label-md text-label-md font-bold">Classique</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-tertiary">speed</span>
+<div class="flex flex-col">
+<span class="font-label-tag text-label-tag text-on-surface-variant">DIFFICULTÉ</span>
+<span class="font-label-md text-label-md font-bold">Normale</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bouton d'action principal -->
+<div class="w-full mt-auto pt-space-xs">
+<button class="w-full h-14 rounded-full bg-gradient-to-r from-primary-container via-primary to-secondary flex items-center justify-center gap-space-sm text-on-primary shadow-[0_12px_28px_-6px_rgba(70,72,212,0.4)] active:scale-[0.98] transition-all duration-150" id="start-game-btn">
+<span class="material-symbols-outlined text-[24px]">play_arrow</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-wide">Lancer la partie</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 mt-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span class="font-body-sm text-body-sm">Seul l'hôte peut déclencher le départ</span>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const copyBtn = document.getElementById('copy-btn');
+    const copyToast = document.getElementById('copy-toast');
+    const copyIcon = document.getElementById('copy-icon');
+    const copyLabel = document.getElementById('copy-label');
+    const partyCode = document.getElementById('party-code');
+
+    if (copyBtn && partyCode) {
+      copyBtn.addEventListener('click', function() {
+        const text = partyCode.innerText.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text);
+        }
+        copyLabel.innerText = "Copié !";
+        copyIcon.innerText = "check";
+        copyToast.classList.remove('hidden');
+
+        setTimeout(function() {
+          copyLabel.innerText = "Copier";
+          copyIcon.innerText = "content_copy";
+          copyToast.classList.add('hidden');
+        }, 2200);
+      });
+    }
+
+    const startBtn = document.getElementById('start-game-btn');
+    if (startBtn) {
+      startBtn.addEventListener('click', function() {
+        this.classList.add('opacity-90', 'scale-95');
+        const originalText = this.innerHTML;
+        this.innerHTML = '<span class="material-symbols-outlined text-[24px] animate-spin">refresh</span><span class="font-headline-sm text-headline-sm font-bold">Lancement...</span>';
+        setTimeout(() => {
+          this.innerHTML = originalText;
+          this.classList.remove('opacity-90', 'scale-95');
+        }, 1500);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(22,27,43,0.04)]" data-active-classes="text-primary"><div class="flex justify-around items-center h-16 px-space-md max-w-lg mx-auto"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant transition-colors active:scale-95" data-path="accueil" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-md text-label-md mt-0.5">Accueil</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 transition-colors active:scale-95 text-primary" data-path="jouer" href="#"><div class="w-10 h-10 -mt-3 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-[0_4px_14px_rgba(70,72,212,0.35)]"><span class="material-symbols-outlined text-[24px]">sports_esports</span></div><span class="font-label-md text-label-md mt-0.5">Jouer</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant transition-colors active:scale-95" data-path="classement" href="#"><span class="material-symbols-outlined text-[24px]">leaderboard</span><span class="font-label-md text-label-md mt-0.5">Classement</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant transition-colors active:scale-95" data-path="profil" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-md text-label-md mt-0.5">Profil</span></a></div></nav></body></html>

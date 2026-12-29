@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-container': '#ebedff', 'on-tertiary-container': '#000703', 'secondary-fixed': '#f0dbff', 'secondary': '#8127cf', 'inverse-surface': '#2b3041', 'inverse-primary': '#c0c1ff', 'on-error-container': '#93000a', 'primary-container': '#6063ee', 'on-tertiary': '#ffffff', 'secondary-container': '#9c48ea', 'inverse-on-surface': '#eff0ff', 'surface-container-low': '#f3f3ff', 'error-container': '#ffdad6', 'primary-fixed': '#e1e0ff', 'surface-bright': '#faf8ff', 'on-surface': '#161b2b', 'on-tertiary-fixed-variant': '#005236', 'outline-variant': '#c7c4d7', 'on-secondary-fixed': '#2c0051', 'on-error': '#ffffff', 'background': '#faf8ff', 'on-tertiary-fixed': '#002113', 'on-secondary-container': '#fffbff', 'on-secondary-fixed-variant': '#6900b3', 'on-primary': '#ffffff', 'error': '#ba1a1a', 'outline': '#767586', 'surface': '#faf8ff', 'on-background': '#161b2b', 'surface-container-highest': '#dee1f9', 'on-secondary': '#ffffff', 'tertiary-fixed-dim': '#4edea3', 'surface-variant': '#dee1f9', 'on-primary-fixed-variant': '#2f2ebe', 'primary-fixed-dim': '#c0c1ff', 'on-primary-container': '#fffbff', 'on-primary-fixed': '#07006c', 'surface-container-lowest': '#ffffff', 'surface-container-high': '#e3e7fe', 'surface-tint': '#494bd6', 'primary': '#4648d4', 'surface-dim': '#d5d9f0', 'tertiary-container': '#00885d', 'on-surface-variant': '#464554', 'secondary-fixed-dim': '#ddb7ff', 'tertiary': '#006c49', 'tertiary-fixed': '#6ffbbe' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-md': '1rem', 'gutter': '1rem', 'space-lg': '1.5rem', 'margin': '1.25rem', 'space-xl': '2.25rem', 'margin-tablet': '2rem', 'space-sm': '0.5rem', 'space-xs': '0.25rem', 'margin-mobile': '1rem' }, fontFamily: { 'label-lg': ['Plus Jakarta Sans'], 'body-sm': ['Plus Jakarta Sans'], 'headline-md': ['Montserrat'], 'display-hero-mobile': ['Montserrat'], 'body-lg': ['Plus Jakarta Sans'], 'label-tag': ['Montserrat'], 'label-md': ['Plus Jakarta Sans'], 'body-md': ['Plus Jakarta Sans'], 'headline-lg': ['Montserrat'], 'display-hero': ['Montserrat'], 'score-display': ['Montserrat'], 'score-display-mobile': ['Montserrat'], 'headline-sm': ['Montserrat'] }, fontSize: { 'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }], 'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '400' }], 'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '700' }], 'display-hero-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }], 'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '500' }], 'label-tag': ['10px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '700' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }], 'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }], 'display-hero': ['40px', { lineHeight: '48px', letterSpacing: '-0.03em', fontWeight: '800' }], 'score-display': ['36px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }], 'score-display-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '800' }], 'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }] } } } };</script><style>@layer base{html,body{width:100%;min-height:100%;margin:0;padding:0;background-color:#faf8ff;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between max-w-lg mx-auto w-full"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><div class="flex items-center gap-space-xs"><img alt="Brand logo. - Primary color: #6366f1
+- Font: montserrat
+- Mode: light
+- Roundness: rounded-md
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAalBo9HnugXQlD2O4hsFOVxevWZaW0GUmMm2abuNC43kxJTHbWZ1kIQdCi3qh2nUgKNOYa8L2nBjzDXLuVXGI_PU3mVwiMoLjZ7z57TNhBujvAzaZgBS39mr4DHyOlUeTn3_8tvwouYiSNhX6TP1QfAEjEx71AjveAqDZaz2GJfPSJpgzOiGhWOtDDeMbfVlNI52Hz4WNj76bFfma83gH5NU5Ex6uiIG8i14eXM9uirPu-6f0qFfYDbg"/><span class="font-headline-sm text-headline-sm text-on-surface hidden sm:inline-block">Mon Perso</span></div></div><div class="flex-1 text-center px-space-xs"><span class="font-label-lg text-label-lg text-on-surface truncate block">Sign Up</span></div><div class="flex items-center justify-end w-11"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full flex-1 bg-surface pt-16 pb-safe"><div class="flex flex-col w-full max-w-lg mx-auto px-margin-mobile pb-space-xl">
+<!-- Subtle decorative ambient elements -->
+<div class="relative w-full pt-space-md pb-space-lg flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high text-primary mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span class="font-label-tag text-label-tag tracking-wider uppercase">Saison 1 • Duel d'Otakus</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+      Créer un compte
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mt-space-xs">
+      Rejoins l'arène des duellistes anime Mon Perso
+    </p>
+<!-- Visual Avatar Showcase Preview (Micro-Delight) -->
+<div class="mt-space-lg flex items-center justify-center -space-x-3">
+<div class="w-10 h-10 rounded-full shadow-md overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Anime duel character avatar with dynamic stylish purple glowing anime hair against pure studio white background, 3d render clean minimalist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzjg0PYHCSdoSZpUg2Ft4O6JKgjiKsU1OMdx-0oLUd4lu7g2KCfk1abuzS2uUv6kjp0M6k-kJ6wU6b4tbLslCa0njbBjbBkVoG6Al8iti3EEMB-61WnWYGd7Uu1jRdGNfyGDCnNP8Ioqat1BT6KshI8VH_VdseAuTPK5skYxwiP1Wx5y0wf6vbqhBisueoF-D4-4kiFTyNDlrO_pOfDP-xKvi6EpT9M8jRT5pno7ZrsuGm-xFQPHEO6Q"/>
+</div>
+<div class="w-11 h-11 rounded-full shadow-lg overflow-hidden bg-surface-container-lowest flex items-center justify-center scale-105 z-10">
+<img class="w-full h-full object-cover" data-alt="Cyberpunk anime warrior avatar with neon indigo sunglasses and confident expression, digital illustration on clean white backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMllyIc1jZLGekofQBVPtqwPH3ZPn-uKRhYtUbFh7eJCLjuYIi2bYbxuAcC4MXVswXWtQ1VMpu7NVyW7ahLfEcWsmCW0nGHeSH3fRwfrzJ655_i_-7QNzMgsI9JqSQk9UdpgHs9IyCBERQYYSDihV7dKPlLOB5Ut0c-St-FNd5b5lWXpkq1pxETMAp6grhMXyrSDCyxHxuv6IPVU-kouPxLwmU1W9cIhmhJslpgZ9s12S6M_hlMHBp2A"/>
+</div>
+<div class="w-10 h-10 rounded-full shadow-md overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Shonen anime hero badge portrait with golden eyes, light bright composition, high end digital anime art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAav16ywB3B3cVp4PRrv26KVm5CsXHMz6JtYee9uHPydkQdlJOUyCDGkKoZwaBKIute99LPp1Uyyl49wy8-dcXJT508YhsnDSbNhlWsoYQXM75NCfaByQ-SvxKQi7taILXntbtlrFeCOpPZbaSG3Kcn-_UoJe8Cy7cEGHzGh2CQm_DDMyElpA1K9UoCf-5_Hc5ckPX9UvnPeCVzJHf18DfnrH0Bzi-ytfEj6k-wBeVnz0RVTPz2gEfV-g"/>
+</div>
+<div class="h-10 px-space-sm rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm ml-2 z-20">
+<span class="font-label-tag text-label-tag font-bold">+12k Joueurs</span>
+</div>
+</div>
+</div>
+<!-- Main Registration Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xl shadow-primary/5 flex flex-col gap-space-md">
+<!-- 1. Pseudo Field -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="pseudo">
+          Pseudo Joueur
+        </label>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">Visible en duel</span>
+</div>
+<div class="relative flex items-center">
+<div class="absolute left-space-md text-outline flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<input class="w-full h-[52px] pl-11 pr-space-md bg-surface-container-low rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="pseudo" placeholder="ex: Amour_Otaku" type="text" value="Amour_Otaku"/>
+<div class="absolute right-space-md flex items-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+</div>
+</div>
+<!-- 2. Email Field -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="email">
+        Adresse Email
+      </label>
+<div class="relative flex items-center">
+<div class="absolute left-space-md text-outline flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<input class="w-full h-[52px] pl-11 pr-space-md bg-surface-container-low rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="email" placeholder="joueur@exemple.com" type="email"/>
+</div>
+</div>
+<!-- 3 & 4. Double Row: Âge & Nationalité -->
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Âge -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="age">
+          Âge
+        </label>
+<div class="relative flex items-center">
+<div class="absolute left-space-md text-outline flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">cake</span>
+</div>
+<input class="w-full h-[52px] pl-11 pr-space-md bg-surface-container-low rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none" id="age" max="99" min="12" placeholder="21 ans" type="number"/>
+</div>
+</div>
+<!-- Nationalité (Dropdown stylisé) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="nationality">
+          Nationalité
+        </label>
+<div class="relative flex items-center">
+<div class="absolute left-space-sm text-[18px] flex items-center pointer-events-none pl-1">
+<span>🇫🇷</span>
+</div>
+<select class="w-full h-[52px] pl-10 pr-8 bg-surface-container-low rounded-lg text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none transition-all appearance-none shadow-sm cursor-pointer" id="nationality">
+<option selected="" value="FR">France</option>
+<option value="BE">Belgique 🇧🇪</option>
+<option value="CH">Suisse 🇨🇭</option>
+<option value="CA">Canada 🇨🇦</option>
+<option value="JP">Japon 🇯🇵</option>
+<option value="INTL">Autre 🌍</option>
+</select>
+<div class="absolute right-space-sm text-outline pointer-events-none flex items-center">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Password Field -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="password">
+          Mot de passe
+        </label>
+<span class="font-label-tag text-label-tag text-tertiary font-bold tracking-wider uppercase" id="pwd-hint">Robuste</span>
+</div>
+<div class="relative flex items-center">
+<div class="absolute left-space-md text-outline flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="w-full h-[52px] pl-11 pr-11 bg-surface-container-low rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="password" placeholder="••••••••••••" type="password" value="SuperOtaku2024!"/>
+<button aria-label="Afficher ou masquer le mot de passe" class="absolute right-space-xs w-9 h-9 rounded-full flex items-center justify-center text-outline hover:text-on-surface transition-colors" id="togglePassword" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
+</button>
+</div>
+<!-- Password Strength Indicator (Subtle micro-delight) -->
+<div class="flex items-center gap-1.5 pt-1">
+<div class="h-1 flex-1 rounded-full bg-tertiary transition-all duration-300"></div>
+<div class="h-1 flex-1 rounded-full bg-tertiary transition-all duration-300"></div>
+<div class="h-1 flex-1 rounded-full bg-tertiary transition-all duration-300"></div>
+<div class="h-1 flex-1 rounded-full bg-surface-container-high transition-all duration-300"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check</span> 8+ caractères, 1 chiffre, 1 symbole
+      </p>
+</div>
+<!-- Legal Terms -->
+<div class="pt-space-xs text-center px-space-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        En t'inscrivant, tu acceptes les 
+        <a class="font-label-md text-label-md text-primary hover:underline" href="#cgu">CGU</a> 
+        et la 
+        <a class="font-label-md text-label-md text-primary hover:underline" href="#confidentialite">Politique de confidentialité</a>.
+      </p>
+</div>
+<!-- CTA Submit Button -->
+<div class="pt-space-xs">
+<button class="w-full h-14 rounded-full bg-gradient-to-r from-primary via-primary-container to-secondary-container text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-space-xs shadow-lg shadow-primary/25 active:scale-[0.98] transition-transform duration-150" id="submitBtn" type="button">
+<span>Créer mon compte</span>
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bottom Login Alternative -->
+<div class="mt-space-lg text-center flex flex-col items-center gap-space-xs">
+<p class="font-body-md text-body-md text-on-surface-variant">
+      Déjà un compte ? 
+      <a class="font-label-lg text-label-lg text-primary hover:text-secondary font-bold transition-colors ml-1" href="#login">
+        Se connecter
+      </a>
+</p>
+<div class="flex items-center gap-space-xs text-outline-variant mt-space-sm opacity-60">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-on-surface-variant">Arène Certifiée Mon Perso</span>
+</div>
+</div>
+</div>
+<script>
+  (function initSignUpInteractions() {
+    const toggleBtn = document.getElementById('togglePassword');
+    const pwdInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const submitBtn = document.getElementById('submitBtn');
+
+    if (toggleBtn && pwdInput && eyeIcon) {
+      toggleBtn.addEventListener('click', function() {
+        const isPassword = pwdInput.getAttribute('type') === 'password';
+        pwdInput.setAttribute('type', isPassword ? 'text' : 'password');
+        eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    }
+
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function() {
+        // Visual feedback micro-animation
+        submitBtn.classList.add('opacity-90');
+        const icon = submitBtn.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.textContent = 'sports_kabaddi';
+        }
+        setTimeout(() => {
+          if (icon) icon.textContent = 'arrow_forward';
+          submitBtn.classList.remove('opacity-90');
+        }, 1200);
+      });
+    }
+  })();
+</script></main></body></html>
